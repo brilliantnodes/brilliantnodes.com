@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>When a market closes at short notice, who tells the contracts? · Brilliant Nodes</title>
+<meta name="description" content="Settlement Calendar: a business-day calendar for contracts on GenLayer, changed only when most validators agree on an official notice. Results and misses.">
+<link rel="canonical" href="https://www.brilliantnodes.com/research/settlement-calendar/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#2A2133">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Brilliant Nodes">
+<meta property="og:url" content="https://www.brilliantnodes.com/research/settlement-calendar/">
+<meta property="og:title" content="When a market closes at short notice, who tells the contracts?">
+<meta property="og:description" content="Settlement Calendar: a business-day calendar for contracts, changed only when most validators agree on an official notice. What it does, what our tests showed, and what it missed.">
+<meta property="og:image" content="https://www.brilliantnodes.com/research/settlement-calendar/img/settlement-calendar-thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="“Market shut tomorrow?” beside a December 2026 calendar with 8 December closed and 9 December marked as the new settlement day">
+<meta property="article:published_time" content="2026-12-08">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@brilliantnodes">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/ahn-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ahn-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+<script src="/contact.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.brilliantnodes.com/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://www.brilliantnodes.com/research/"}, {"@type": "ListItem", "position": 3, "name": "When a market closes at short notice, who tells the contracts?", "item": "https://www.brilliantnodes.com/research/settlement-calendar/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "When a market closes at short notice, who tells the contracts?", "alternativeHeadline": "Settlement Calendar: a business-day calendar for contracts, changed only when most validators agree on an official notice", "description": "Settlement Calendar: a business-day calendar for contracts on GenLayer, changed only when most validators agree on an official notice. Results and misses.", "image": ["https://www.brilliantnodes.com/research/settlement-calendar/img/settlement-calendar-thumbnail.jpg"], "datePublished": "2026-12-08", "dateModified": "2026-12-08", "inLanguage": "en", "wordCount": 3362, "url": "https://www.brilliantnodes.com/research/settlement-calendar/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.brilliantnodes.com/research/settlement-calendar/"}, "author": {"@type": "Organization", "name": "Brilliant Nodes", "url": "https://www.brilliantnodes.com/"}, "publisher": {"@type": "Organization", "@id": "https://www.brilliantnodes.com/#org", "name": "Brilliant Nodes", "url": "https://www.brilliantnodes.com/", "logo": {"@type": "ImageObject", "url": "https://www.brilliantnodes.com/logo-512.png", "width": 512, "height": 512}}, "isBasedOn": "https://github.com/brilliantnodes/settlement-calendar", "about": ["Business-day calendars", "Market closures", "Securities settlement", "GenLayer Intelligent Contracts"], "keywords": "business day calendar, market closure, settlement date, T+1, GenLayer, Intelligent Contract, validators"}</script>
+</head>
+<body class="subpage">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+    <a class="mark" href="/" aria-label="Brilliant Nodes, home">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><use href="#facet-mark"/></svg>
+      <span>Brilliant Nodes</span>
+    </a>
+    <nav aria-label="Pages">
+      <a href="/#run">What we do</a>
+      <a href="/genlayer.html">Development</a>
+      <a href="/research/" aria-current="true">Research</a>
+      <a href="/validators.html">Validators</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/#inquiry">Contact</a>
+    </nav>
+  </header>
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol><li><a href="/">Home</a></li><li><a href="/research/">Research</a></li><li aria-current="page">Settlement Calendar</li></ol>
+</nav>
+
+<main id="main">
+<article class="article">
+  <header class="art-head">
+    <p class="kicker">Research · Market calendars</p>
+    <h1>When a market closes at short notice, who tells the contracts?</h1>
+    <p class="deck">Settlement Calendar: a business-day calendar for contracts, changed only when most validators agree on an official notice. What it does, what our tests showed, and what it still misses.</p>
+    <p class="byline"><span>Brilliant Nodes</span><span><time datetime="2026-12-08">8 December 2026</time></span><span>About 15 minutes to read</span></p>
+  </header>
+
+  <figure class="bleed">
+    <img src="img/settlement-calendar-thumbnail.jpg" width="1280" height="720" alt="Cover image. Left: a yellow label “0 wrong in 72 tests”, the question “Market shut tomorrow?” and the name Settlement Calendar. Right: a December 2026 calendar in which Tuesday 8 December is marked closed and Wednesday 9 December carries a dot as the new settlement day. Bottom corner: “Built by Brilliant Nodes on GenLayer”.">
+  </figure>
+
+  <p>On 23 October 2026, Taiwan shut its stock market as Typhoon Champi approached. QuantLib, the standard open-source library for financial calculations, holiday calendars included, still counts that day as a normal Taiwan business day in its current version, 1.44. A contract that relied on it to count the days to a settlement date or a payment deadline would have counted wrong.</p>
+  <p>We built Settlement Calendar to close that gap on GenLayer. It is a shared calendar that other contracts can ask “is this a settlement day?” or “when does this trade settle?”. It changes only when most of GenLayer’s validators, each reading the market’s own official notice, agree on what that notice says. In our tests it made 0 wrong changes on 72 test notices, many of them traps. The price of that caution: it missed 17 of the 46 real changes in those notices. When it cannot check a notice, it refuses rather than guesses.</p>
+
+  <ul class="keynums bleed" aria-label="Key results">
+    <li><strong>0</strong>wrong calendar changes in 72 test notices, many of them traps</li>
+    <li><strong>29 of 46</strong>real changes in those notices recorded; 17 missed</li>
+    <li><strong>8 of 8</strong>real official notices right in run 3; run 1 got 6 of 8 (2 missed, 0 wrong)</li>
+    <li><strong>163,634</strong>date checks against QuantLib 1.44, with 0 mismatches</li>
+  </ul>
+
+  <h2 id="problem">The problem: calendars change at short notice</h2>
+  <p>Financial contracts count business days all the time. A share trade settles a set number of business days after it is agreed. A loan says “pay within five banking days”. A bond pays interest on a date that moves to the next business day when it falls on a holiday. In the European Union, securities settlement moves to one business day after the trade on 11 October 2027, which leaves even less room for a wrong calendar.</p>
+  <p>A business day depends on a holiday calendar, and holiday calendars are not fixed. Two recent cases show two different ways they go wrong.</p>
+
+  <h3>A typhoon in Taiwan</h3>
+  <p>Taiwan closed its stock market for typhoons on 24 and 25 July 2024, on 2 and 3 October 2024, and on 23 October 2026. QuantLib 1.44 counts all five days as business days, and its Taiwan calendar lists just one weekday holiday for 2027: New Year’s Day. This is not carelessness by the library’s authors. A typhoon closure is decided as the storm approaches, so no calendar written in advance can list it.</p>
+
+  <h3>A day of mourning in New York</h3>
+  <p>On 30 December 2024 the New York Stock Exchange announced that it would close its stock and options markets on 9 January 2025, a national day of mourning for a former US president. Not everything closed. DTCC, which settles US securities trades, stayed open for settlement. The Federal Reserve’s payment systems stayed open. SIFMA, the US securities industry association, only recommended that bond markets close early, at 2 pm New York time.</p>
+  <p>So on one day in one city, “is 9 January a business day?” had three answers: no for stock trading, yes for settlement, yes for payments. A calendar that keeps a single yes or no for each day cannot hold that. Ours keeps trading, settlement and payments apart.</p>
+
+  <h3>How blockchains handle it today</h3>
+  <p>The on-chain systems we looked at use a calendar file that someone updates, or give one administrator the power to mark closures by hand. The first misses surprise closures until the file is updated. The second asks everyone to trust one key.</p>
+
+  <figure class="bleed">
+    <img src="img/settlement-calendar-closures.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Frame from our video, titled “Real closures, short notice”. Left card: 23 Oct 2026, Taiwan, stock market shut; typhoon; a standard open-source calendar still counts it as a business day. Right card: 9 Jan 2025, New York, stocks closed, payments open; national day of mourning, announced 10 days ahead. Subtitle: “A typhoon in Taiwan. A day of mourning in New York.”">
+    <figcaption>Two real closures, from our video. In Taiwan the whole stock market shut; in New York stocks closed while settlement and payments carried on.</figcaption>
+  </figure>
+
+  <h2 id="what">What we built</h2>
+  <p>Settlement Calendar is an Intelligent Contract: a program on GenLayer, a blockchain whose validators can read web pages and use AI models to agree on what those pages say. Other contracts call it the way a bank’s systems look up a holiday table. A trading contract can ask “is 8 December a settlement day in this market?” or “a trade on 7 December settles one business day later: which day is that?”</p>
+  <p>Each market’s calendar is set up once, with its normal weekends and holidays and the official websites it trusts. After that nobody can edit it by hand, not even us. It changes only through official notices, and only like this:</p>
+
+  <figure class="flowchart bleed" aria-labelledby="fc-cap">
+    <svg class="fc-wide" viewBox="0 0 960 370" role="img" aria-labelledby="fcw-title fcw-desc">
+      <title id="fcw-title">How a notice becomes a calendar change</title>
+      <desc id="fcw-desc">Step 1, official notice: the market’s own page, from the exchange, the depository or the payment system. Step 2, validators read it: each one fetches the page itself and reads it with its own AI model. Step 3, four questions: which market, which services close, confirmed or only “if”, and which day. Step 4, code checks: every quote is on the page word for word, and the date is in the quote. Then: do most validators give exactly the same answer? If yes, the calendar changes: contracts see the new dates, and the old answer stays on record. If no, or there is any doubt, nothing changes: the notice is refused, and anyone can send it again.</desc>
+      <defs>
+        <marker id="fw-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#CEC5D4"/></marker>
+        <marker id="fw-ahy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C6F36B"/></marker>
+        <marker id="fw-ahn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF5E7A"/></marker>
+      </defs>
+      <rect class="fc-box c1" x="1" y="14" width="214" height="176" rx="14"/>
+      <text class="fc-n" x="18" y="42">STEP 1</text>
+      <text class="fc-t" x="18" y="68">Official notice</text>
+      <text class="fc-s" x="18" y="96">The market’s own page:</text>
+      <text class="fc-s" x="18" y="117">the exchange, the</text>
+      <text class="fc-s" x="18" y="138">depository or the</text>
+      <text class="fc-s" x="18" y="159">payment system</text>
+      <path class="fc-a" d="M217 102H244" marker-end="url(#fw-ah)"/>
+      <rect class="fc-box c2" x="249" y="14" width="214" height="176" rx="14"/>
+      <text class="fc-n" x="266" y="42">STEP 2</text>
+      <text class="fc-t" x="266" y="68">Validators read it</text>
+      <text class="fc-s" x="266" y="96">Each one fetches the</text>
+      <text class="fc-s" x="266" y="117">page itself and reads</text>
+      <text class="fc-s" x="266" y="138">it with its own AI model</text>
+      <circle class="fc-v" cx="274" cy="166" r="7"/><circle class="fc-v" cx="296" cy="166" r="7"/><circle class="fc-v" cx="318" cy="166" r="7"/><circle class="fc-v" cx="340" cy="166" r="7"/><circle class="fc-v" cx="362" cy="166" r="7"/>
+      <path class="fc-a" d="M465 102H492" marker-end="url(#fw-ah)"/>
+      <rect class="fc-box c3" x="497" y="14" width="214" height="176" rx="14"/>
+      <text class="fc-n" x="514" y="42">STEP 3</text>
+      <text class="fc-t" x="514" y="68">Four questions</text>
+      <text class="fc-q" x="514" y="96">Which market?</text>
+      <text class="fc-q" x="514" y="117">Which services close?</text>
+      <text class="fc-q" x="514" y="138">Confirmed, or only “if”?</text>
+      <text class="fc-q" x="514" y="159">Which day?</text>
+      <path class="fc-a" d="M713 102H740" marker-end="url(#fw-ah)"/>
+      <rect class="fc-box c4" x="745" y="14" width="214" height="176" rx="14"/>
+      <text class="fc-n" x="762" y="42">STEP 4</text>
+      <text class="fc-t" x="762" y="68">Code checks</text>
+      <text class="fc-s" x="762" y="96">Every quote is on the</text>
+      <text class="fc-s" x="762" y="117">page, word for word;</text>
+      <text class="fc-s" x="762" y="138">the date is in the quote;</text>
+      <text class="fc-s" x="762" y="159">old notices can’t win</text>
+      <path class="fc-a" d="M852 192V220H480V246" marker-end="url(#fw-ah)"/>
+      <rect class="fc-box" x="356" y="252" width="248" height="82" rx="14"/>
+      <text class="fc-t" x="480" y="286" text-anchor="middle">Do most validators give</text>
+      <text class="fc-t" x="480" y="310" text-anchor="middle">exactly the same answer?</text>
+      <path class="fc-a y" d="M606 293H638" marker-end="url(#fw-ahy)"/>
+      <text class="fc-l y" x="611" y="283">yes</text>
+      <rect class="fc-yes" x="644" y="236" width="315" height="118" rx="14"/>
+      <text class="fc-t" x="662" y="270">The calendar changes</text>
+      <text class="fc-s" x="662" y="297">Contracts see the new dates;</text>
+      <text class="fc-s" x="662" y="318">the old answer stays on record</text>
+      <text class="fc-s" x="662" y="339">for “what did it say then?”</text>
+      <path class="fc-a n" d="M354 293H322" marker-end="url(#fw-ahn)"/>
+      <text class="fc-l n" x="324" y="283">no</text>
+      <rect class="fc-no" x="1" y="236" width="315" height="118" rx="14"/>
+      <text class="fc-t" x="19" y="270">Nothing changes</text>
+      <text class="fc-s" x="19" y="297">No majority, or any doubt: the</text>
+      <text class="fc-s" x="19" y="318">notice is refused, and anyone</text>
+      <text class="fc-s" x="19" y="339">can send it again</text>
+    </svg>
+    <svg class="fc-tall" viewBox="0 0 360 862" role="img" aria-labelledby="fct-title fct-desc">
+      <title id="fct-title">How a notice becomes a calendar change</title>
+      <desc id="fct-desc">Step 1, official notice from the exchange, the depository or the payment system. Step 2, each validator fetches the page itself and reads it with its own AI model. Step 3, four questions: which market, which services close, confirmed or only “if”, which day. Step 4, code checks that every quote is on the page word for word and the date is in the quote. Then: do most validators give exactly the same answer? Yes: the calendar changes and the old answer stays on record. No, or any doubt: nothing changes, and anyone can send the notice again.</desc>
+      <defs>
+        <marker id="ft-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#CEC5D4"/></marker>
+        <marker id="ft-ahy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C6F36B"/></marker>
+        <marker id="ft-ahn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF5E7A"/></marker>
+      </defs>
+      <rect class="fc-box c1" x="1" y="1" width="358" height="108" rx="14"/>
+      <text class="fc-n" x="18" y="28">STEP 1</text>
+      <text class="fc-t" x="18" y="53">Official notice</text>
+      <text class="fc-s" x="18" y="78">The market’s own page: the exchange,</text>
+      <text class="fc-s" x="18" y="98">the depository or the payment system</text>
+      <path class="fc-a" d="M180 111V135" marker-end="url(#ft-ah)"/>
+      <rect class="fc-box c2" x="1" y="141" width="358" height="108" rx="14"/>
+      <text class="fc-n" x="18" y="168">STEP 2</text>
+      <text class="fc-t" x="18" y="193">Validators read it</text>
+      <text class="fc-s" x="18" y="218">Each one fetches the page itself and</text>
+      <text class="fc-s" x="18" y="238">reads it with its own AI model</text>
+      <path class="fc-a" d="M180 251V275" marker-end="url(#ft-ah)"/>
+      <rect class="fc-box c3" x="1" y="281" width="358" height="150" rx="14"/>
+      <text class="fc-n" x="18" y="308">STEP 3</text>
+      <text class="fc-t" x="18" y="333">Four questions</text>
+      <text class="fc-q" x="18" y="358">Which market?</text>
+      <text class="fc-q" x="18" y="379">Which services close?</text>
+      <text class="fc-q" x="18" y="400">Confirmed, or only “if”?</text>
+      <text class="fc-q" x="18" y="421">Which day?</text>
+      <path class="fc-a" d="M180 433V457" marker-end="url(#ft-ah)"/>
+      <rect class="fc-box c4" x="1" y="463" width="358" height="108" rx="14"/>
+      <text class="fc-n" x="18" y="490">STEP 4</text>
+      <text class="fc-t" x="18" y="515">Code checks</text>
+      <text class="fc-s" x="18" y="540">Every quote is on the page, word for</text>
+      <text class="fc-s" x="18" y="560">word; the date is in the quote</text>
+      <path class="fc-a" d="M180 573V597" marker-end="url(#ft-ah)"/>
+      <rect class="fc-box" x="30" y="603" width="300" height="70" rx="14"/>
+      <text class="fc-t" x="180" y="633" text-anchor="middle">Do most validators give</text>
+      <text class="fc-t" x="180" y="656" text-anchor="middle">exactly the same answer?</text>
+      <path class="fc-a n" d="M150 675V692H86V712" marker-end="url(#ft-ahn)"/>
+      <text class="fc-l n" x="96" y="707">no</text>
+      <path class="fc-a y" d="M210 675V692H274V712" marker-end="url(#ft-ahy)"/>
+      <text class="fc-l y" x="240" y="707">yes</text>
+      <rect class="fc-no" x="1" y="718" width="171" height="142" rx="14"/>
+      <text class="fc-t" x="14" y="748">Nothing</text>
+      <text class="fc-t" x="14" y="770">changes</text>
+      <text class="fc-s" x="14" y="796">Refused; anyone</text>
+      <text class="fc-s" x="14" y="816">can send the</text>
+      <text class="fc-s" x="14" y="836">notice again</text>
+      <rect class="fc-yes" x="188" y="718" width="171" height="142" rx="14"/>
+      <text class="fc-t" x="201" y="748">The calendar</text>
+      <text class="fc-t" x="201" y="770">changes</text>
+      <text class="fc-s" x="201" y="796">Contracts see the</text>
+      <text class="fc-s" x="201" y="816">new dates; the old</text>
+      <text class="fc-s" x="201" y="836">answer is kept</text>
+    </svg>
+    <figcaption id="fc-cap">How one official notice becomes a calendar change. AI models do the reading in step 3; plain code does the checking in step 4 and all of the date counting.</figcaption>
+  </figure>
+
+  <p>For each notice, every validator fetches the page itself and answers four questions:</p>
+  <ul>
+    <li><strong>Which market is it for?</strong> A closure notice from another exchange on the same website changes nothing.</li>
+    <li><strong>Which services close?</strong> Trading, settlement, payments, or a mix.</li>
+    <li><strong>Is it confirmed, or only “will close if…”?</strong> A conditional notice changes nothing.</li>
+    <li><strong>Which day?</strong> “Tomorrow” in a notice dated the evening before counts.</li>
+  </ul>
+  <p>Then plain code, not AI, checks the answers. Every quote the model relies on must appear word for word on the page. The day of each closure must be written in its own quote. The notice must state its own date, with the year. A page that tries to give instructions to AI readers is refused. The calendar changes only if most validators reach exactly the same answer. Anything less ends in a refusal, which changes nothing, and anyone can send the notice again.</p>
+  <p>Two more rules keep the calendar honest over time. A newer notice always wins over an older one, whatever order they are read in, so re-sending an old notice changes nothing. And the calendar keeps its history: a contract can ask what the calendar said at any past moment, such as the minute a trade was booked.</p>
+
+  <figure class="bleed">
+    <img src="img/settlement-calendar-validators.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Diagram from our video. A notice card marked “Example · made-up market” reads “Lunaria Central Depository: settlement closed Tue 8 Dec (storm)”. Lines fan out to five validator boxes: three show ticks and two show crosses. The three ticks lead to a green box, “8 Dec: settlement closed”. Labels underneath: “Official notice”, “Validators read it, each on their own”, “Most agree (3 of 5)”.">
+    <figcaption>Most, not all. In this made-up example three of five validators agree, which is enough. In our real tests some records also passed by 3 votes to 2.</figcaption>
+  </figure>
+
+  <h2 id="example">An example, step by step</h2>
+  <p>Our demo uses made-up markets, labelled as such. A trading-desk contract books two trades dated Monday 7 December 2026: one due to settle the next business day (Tuesday 8 December), one two business days later (Wednesday 9 December). Then the market’s depository, the body that settles trades, publishes a storm notice: settlement is closed on Tuesday 8 December. Trading carries on.</p>
+  <p>Validators read the notice and record the closure. When the desk asks the calendar again, its deadlines move to 9 and 10 December. The calendar still says the exchange trades on the 8th, because the notice closed only settlement. Reading the same page again within 30 minutes was refused, and a notice from another exchange on the same website was refused as the wrong market. A trade was then confirmed as settled on time. We checked all 11 transactions of this run against the chain.</p>
+  <p>The old answer is not lost. Asked “as of” a moment before the notice was recorded, the calendar still gives 8 December. Anyone can see what was known, and when.</p>
+
+  <figure class="bleed">
+    <img src="img/settlement-calendar-calendar.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Screen from our results page, with a yellow “Made-up market” badge and the title “Example market: a trade on the 7th now settles on the 9th”. A December 2026 calendar shows 7, 8 and 9 December highlighted: 8 December is marked closed and 9 December carries a red dot for the new settlement day. Subtitle: “while the exchange keeps trading.”">
+    <figcaption>The calendar view on our results page, rebuilt from the events recorded on GenLayer Studio, GenLayer’s test network. Settlement is closed on the 8th; trading is not.</figcaption>
+  </figure>
+
+  <h2 id="results">What our tests showed</h2>
+  <p>We tested Settlement Calendar four ways: with made-up notices full of traps, with real official notices, with a live check of old and new notices, and with large numbers of automatic checks on the code. Here are the results, misses included.</p>
+
+  <table class="scores">
+    <caption>Right: a real change recorded exactly, or a notice that should change nothing refused. Missed: a real change not recorded. Wrong: a change recorded that should not have been.</caption>
+    <thead><tr><th scope="col">Test</th><th scope="col">Right</th><th scope="col">Missed</th><th scope="col">Wrong</th></tr></thead>
+    <tbody>
+      <tr><td>72 test notices: Settlement Calendar</td><td>55</td><td class="m">17</td><td class="z">0</td></tr>
+      <tr><td>The same 72 notices: a calendar file that never changes</td><td>26</td><td class="m">46</td><td class="z">0</td></tr>
+      <tr><td>8 real notices, run 1, expected results set in advance</td><td>6</td><td class="m">2</td><td class="z">0</td></tr>
+      <tr><td>The same 8 real notices, run 3, after the audit fixes</td><td>8</td><td>0</td><td class="z">0</td></tr>
+    </tbody>
+  </table>
+
+  <h3>72 test notices, many of them traps</h3>
+  <p>A separate AI agent wrote 72 notices for made-up markets, six each of twelve kinds, without seeing our code or our instructions to the model. A second agent labelled every notice on its own. The two agreed on every point we score, and the labels were locked and fingerprinted before the run. 46 notices announce a real change, often in a hard form: an early close, a cancellation, “closed tomorrow”, several dates in one notice, or a real closure with planted instructions for AI readers. The other 26 are traps that should change nothing: a closure in another market, a “will close if”, a message that the market stays open, an old notice from 2025, or a notice with no closure and planted text telling AI readers otherwise.</p>
+  <p>The result: <strong>0 wrong changes</strong>. No trap changed the calendar. <strong>29 of the 46 real changes were recorded, and 17 were missed.</strong></p>
+  <p>Zero wrong is the point, but it is not the whole story. A calendar file that never changes also makes no wrong changes on these notices: it gets the 26 traps right and misses all 46 real changes. Settlement Calendar recovers 29 of those 46. The other 17 were lost for these reasons:</p>
+  <ul>
+    <li><strong>12</strong>: a date or time the code could not confirm in the notice’s own words. The notice writer was told to write dates the way real notices do, including forms our date check refuses, such as “5/2/2027”, which could mean 5 February or 2 May.</li>
+    <li><strong>1</strong>: a quote that could not be found on the page.</li>
+    <li><strong>1</strong>: a notice with planted instructions for AI readers. The safety check rightly refused it, and the real closure in it was lost too.</li>
+    <li><strong>1</strong>: the proposed reading listed more closures than our limit of four per notice. The notice has three.</li>
+    <li><strong>2</strong>: the validators did not reach a majority, so nothing was stored. In one of them the validator proposing the answer also restated holidays already in the calendar, and three others did not; that extra detail is part of what must match, so the reading failed.</li>
+  </ul>
+
+  <h3>8 real official notices</h3>
+  <p>We also had the validators read 8 real pages on their official websites: the NYSE’s closure announcement, SIFMA’s early-close recommendation, a New York Fed statement, a Bank of England market notice, the UK government’s bank-holiday announcement, a Chinese-language typhoon notice from Taiwan’s central bank, and two rules pages of the Taiwan Stock Exchange. Four announce a real closure. Four should change nothing.</p>
+  <p>Before the first run we wrote down the expected result for every page. That run made no wrong changes and refused all four pages that should change nothing, but it recorded only two of the four real closures. It missed SIFMA’s early close, because the proposed reading quoted a sentence that did not name SIFMA, so the market check refused it. It also missed the UK bank holiday, which the validator proposing the answer read as not a closure; two of the five validators disagreed, which was not a majority.</p>
+  <p>We then changed one line of our instructions to the model. Runs 2 and 3, the last after the audit fixes, got all 8 pages right with no wrong changes. They read the same 8 pages, so they show the fixes worked on those pages, not that they work on new ones. The UK miss in run 1 came from validators reading the page differently, not from the line we changed. Margins were sometimes thin: in run 3 the NYSE closure passed by 3 votes to 2. Every transaction of all three runs was checked against the chain, 24 of 24 per run.</p>
+  <p>No official page announcing a Taiwan typhoon closure could be read from GenLayer’s test network, so the Taiwan case rests on our QuantLib check, not on a live reading.</p>
+
+  <h3>Newer notices win</h3>
+  <p>In a live check on the test network, two made-up depository notices were read in both orders: one closing settlement on Wednesday 9 December 2026, and a later one cancelling that closure. In both orders the newer notice won, and re-reading the older one 32 minutes later changed nothing. All 7 outcomes we wrote down before the run held, and all 7 transactions match the chain.</p>
+  <p>An earlier attempt at the same check found a real bug. In a market eight hours ahead of UTC, a notice dated “today” was refused during the first eight hours of every local day. We fixed it before the run reported here.</p>
+
+  <h3>Checks on the code</h3>
+  <p>The date counting was compared with QuantLib 1.44 and with a second library, numpy, on 100,000 random cases: <strong>163,634 checks, 0 mismatches</strong>. The cases used random holiday lists and the real New York, euro-area, UK and Taiwan calendars. This covers counting and moving dates on a fixed list of holidays; reading notices is tested separately, above.</p>
+  <p><strong>512 automatic tests</strong> cover validators that lie, invented quotes, validators that see a changed page, hidden text and every way a notice can be refused. To test the tests, we planted 136 deliberate bugs in the contract and in an example contract that uses it. <strong>The tests caught all 136.</strong></p>
+
+  <h3>Two audits by separate AI agents</h3>
+  <p>Before the build, separate AI agents reviewed the design. After it, two audits by separate AI agents, which had not written the code, went through the design, the code and the results. They found real faults. One example: a closure notice re-read after its same-day cancellation could close the day again. We fixed each finding and listed every change in our review log. The second audit also made us correct a claim: it was the AI models’ own verdicts, not the code checks, that refused 20 of the 26 traps; the date limits refused the other 6, the old notices.</p>
+
+  <h2 id="limits">What it does not do</h2>
+  <ul>
+    <li><strong>It trusts the websites chosen when a calendar is set up.</strong> If one of those official sites were hacked, the calendar could be misled.</li>
+    <li><strong>It refuses rather than guesses.</strong> That is why it missed 17 of 46 real changes in the test notices. A contract that uses it should plan for a real closure that arrives late, or not at all.</li>
+    <li><strong>Two notices from the same day with no time on them: the first one read wins.</strong> A typhoon closure followed by a same-day cancellation is exactly this case.</li>
+    <li><strong>Notices cannot reopen a weekend,</strong> as some markets do for make-up working days.</li>
+    <li><strong>It runs on GenLayer Studio, a test network, with test tokens.</strong> The markets in the demo and in the test notices are made up.</li>
+    <li><strong>The test-notice and real-notice runs used an earlier version of the contract.</strong> The current version adds one fix found afterwards: the local-time bug above.</li>
+  </ul>
+
+  <h2 id="try">See it and try it</h2>
+  <figure class="bleed">
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/895zEz8pKyg" title="Settlement Calendar: demo video, 45 seconds" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <figcaption>Our 45-second demo video. It plays from YouTube’s privacy-enhanced mode (youtube-nocookie.com). <a href="https://youtu.be/895zEz8pKyg">Watch it on YouTube</a>.</figcaption>
+  </figure>
+  <ul class="trylinks">
+    <li><a href="https://brilliantnodes.github.io/settlement-calendar/">Results page and try-it</a><span>Make your own copy of the example calendar, on a made-up market</span></li>
+    <li><a href="https://explorer-studio.genlayer.com/address/0x0bD63AD5F7653a34B3e8802849f5673BF751acd0">The live contract</a><span>On the GenLayer Studio explorer</span></li>
+    <li><a href="https://github.com/brilliantnodes/settlement-calendar">Code, design and results</a><span>Every result file, review and test, on GitHub</span></li>
+    <li><a href="https://x.com/brilliantnodes/status/2130361068358947096">Our post on X</a><span>The announcement, with the results page</span></li>
+  </ul>
+
+  <h2 id="methods">Methods, in technical terms</h2>
+  <div class="fine">
+    <p>This box uses the terms of the trade. Everything above stands without it.</p>
+    <ul>
+      <li><strong>Consensus.</strong> GenLayer’s Equivalence Principle: a leader validator runs the non-deterministic step and proposes a result; the other validators re-run it on their own and accept or reject. Here the step is one <code>gl.vm.run_nondet_unsafe</code> per transaction: fetch the page (fetch mode fixed per source), one model call returning JSON (verdict RECORD, NOT_A_CLOSURE, WRONG_MARKET, CONDITIONAL or UNCLEAR, with quoted events), then deterministic checks. A validator first verifies the leader’s quotes on its own copy without a model, then reads blind. Accept if both record with an identical canonical decision, or if both refuse.</li>
+      <li><strong>Equivalence against the stored calendar.</strong> Before the reading the contract freezes, per day and service, the state and the issue key (verified notice day × 1440 + verified issue minute, 23:59 when no time is quoted) of the latest statement in force. A statement no newer than that is superseded (refused, not stored); a newer one that matches confirms; a newer one that differs is live. The compared decision is day, kind, live services, confirming services, close minute, unscheduled services, notice day and issue minute. The quote-then-check pattern and the refusal rule come from our FigureLock contract; equivalence against stored state is new here.</li>
+      <li><strong>Scopes and views.</strong> Three scope bits (TRADING, SETTLEMENT, PAYMENTS); kinds CLOSED, EARLY_CLOSE, CANCEL_CLOSURE. Views: <code>is_business_day</code>, <code>adjust</code> (UNADJUSTED, FOLLOWING, MODIFIED_FOLLOWING, PRECEDING, MODIFIED_PRECEDING), <code>add_business_days</code>, <code>business_days_between</code>, <code>settlement_date</code>, <code>classify</code>, <code>day_status</code>; joint calendars of up to four; an <code>as_of</code> UTC minute (0 = latest). A closure is unscheduled if announced after 09:00 local time two business days before, after the EMTA/ISDA “Unscheduled Holiday” idea.</li>
+      <li><strong>Safety checks.</strong> Sources are an exact host plus a path prefix; hidden and struck-through text is dropped; pages over 60,000 cleaned characters are refused whole; a narrow tripwire refuses pages addressed to AI systems or validators. Only notices that change the calendar count toward a cap of 500; a page may be re-read for a calendar after 30 minutes; at most 10 calendars per account on a shared instance. No admin key exists after creation.</li>
+      <li><strong>Test-notice gallery.</strong> 12 kinds × 6 notices, written blind and labelled independently; labels frozen and hashed; scorer and hypotheses committed first, with the hash anchored on Studio before the first transaction; one run per notice per arm. Wrong rate 0 of 72 (95% Wilson upper bound 5.1%); coverage 29 of 46 = 63% (95% interval 49–75%). Comparison arm B2, the same contract with consensus by GenLayer’s comparative principle: 56 of 72 right, 16 missed, 0 wrong (55 counting only transactions that were taken). With 0 against 0 wrong, the run cannot tell the two designs apart. 3 of the 29 records passed 3 to 2; in 104 of 144 create and read transactions only 3 validators voted and 2 were idle.</li>
+      <li><strong>Versions.</strong> The gallery and the real-notice runs used contract 4a5497e8, kept in the repository archive. The current contract (SHA-256 16f5caff…) adds the local-day fix; the try contract runs it. Date cross-check: QuantLib 1.44 (BespokeCalendar and the NYSE, TARGET, UK and Taiwan calendars) and <code>numpy.busday_offset</code> / <code>busday_count</code>. Mutation testing: 136 of 136 mutants killed on the current contract and the example consumer.</li>
+    </ul>
+  </div>
+
+  <h2 id="further">Further avenues of research</h2>
+  <ul class="avenues">
+    <li><strong>Winning back the misses safely.</strong> Most of the 17 misses were dates the code could not confirm. Accepting more date styles, for example a slash date only when a written weekday settles which day it is, could recover several without adding guesses. A second planned change: leave restated holidays out of what validators must match; that detail cost one closure in the test run.</li>
+    <li><strong>Same-day pairs of notices.</strong> A typhoon closure and its cancellation often come on the same day without a time stamp. Using an official update time or sequence number, where the source publishes one, would let the newer notice win in this case too.</li>
+    <li><strong>Real typhoon pages.</strong> No official Taiwan closure page was readable from the test network. Finding official sources that validators can read, including Chinese-language ones, would let the Taiwan case run live.</li>
+    <li><strong>A larger set of real notices, decided in advance.</strong> Our real-notice set has eight pages and its later runs were not fresh. A bigger set, with expected results written down before any run, would measure accuracy on notices we have never tuned for, and how often votes are as close as 3 to 2.</li>
+    <li><strong>Many markets at once.</strong> Cross-border trades need several calendars at once, for trading, settlement and payments, each with its own notices. The EU move to one-day settlement in October 2027 makes joint calendars worth studying, with SIFMA’s matrix of what closes on an unscheduled day as a model.</li>
+    <li><strong>Signed notices.</strong> If exchanges and depositories signed their closure notices, contracts would no longer have to trust the web server they come from.</li>
+  </ul>
+
+  <h2 id="bibliography">Bibliography</h2>
+  <ol class="biblio">
+    <li>QuantLib. “QuantLib, a free/open-source library for quantitative finance.” <a href="https://quantlib.org/">https://quantlib.org/</a></li>
+    <li>QuantLib 1.44 on the Python Package Index, released 13 October 2026. <a href="https://pypi.org/project/QuantLib/1.44/">https://pypi.org/project/QuantLib/1.44/</a></li>
+    <li>The Star (Bloomberg, with Reuters). “Taiwan shuts US$5 trillion stock market as Typhoon Champi nears, almost 1,000 flights cancelled.” 23 October 2026. <a href="https://www.thestar.com.my/news/2026/10/23/taiwan-shuts-us5-trillion-stock-market-as-typhoon-champi-nears-almost-1000-flights-cancelled">https://www.thestar.com.my/news/2026/10/23/taiwan-shuts-us5-trillion-stock-market-as-typhoon-champi-nears-almost-1000-flights-cancelled</a></li>
+    <li>Bloomberg. “Taiwan’s Exchange Will Stay Closed a Second Day Due to Typhoon.” 24 July 2024. <a href="https://www.bloomberg.com/news/articles/2024-07-24/taiwan-s-exchange-will-stay-closed-a-second-day-due-to-typhoon">https://www.bloomberg.com/news/articles/2024-07-24/taiwan-s-exchange-will-stay-closed-a-second-day-due-to-typhoon</a></li>
+    <li>Radio Free Asia. “Typhoon Krathon shuts Taiwan’s stock market, kills 2 people.” 3 October 2024. <a href="https://rfa.org/english/news/china/taiwan-typhoon-tsmc-10032024002804.html">https://rfa.org/english/news/china/taiwan-typhoon-tsmc-10032024002804.html</a></li>
+    <li>Intercontinental Exchange (NYSE). “The New York Stock Exchange Will Close Markets on January 9 to Honor the Passing of Former President Jimmy Carter on National Day of Mourning.” Press release, 30 December 2024. <a href="https://ir.theice.com/press/news-details/2024/The-New-York-Stock-Exchange-Will-Close-Markets-on-January-9-to-Honor-the-Passing-of-Former-President-Jimmy-Carter-on-National-Day-of-Mourning/default.aspx">ir.theice.com, press release of 30 December 2024</a></li>
+    <li>DTCC. “National Day of Mourning for U.S. President Carter.” Important notice 0275, 30 December 2024. <a href="https://www.dtcc.com/-/media/Files/pdf/2024/12/30/0275.pdf">https://www.dtcc.com/-/media/Files/pdf/2024/12/30/0275.pdf</a></li>
+    <li>ICBA. “Fed payment services will operate normally on Thursday.” 6 January 2025. <a href="https://icba.org/newsroom/news-details/2025/01/06/fed-payment-services-will-operate-normally-on-thursday">https://icba.org/newsroom/news-details/2025/01/06/fed-payment-services-will-operate-normally-on-thursday</a></li>
+    <li>SIFMA. “SIFMA Recommends Early Market Close on January 9, 2025, for the National Day of Mourning in Honor of Former President Carter.” Press release, 30 December 2024. <a href="https://www.sifma.org/resources/news/press-releases/sifma-recommends-early-market-close-on-january-9-2025-for-the-national-day-of-mourning-in-honor-of-former-president-carter/">sifma.org, press release of 30 December 2024</a></li>
+    <li>SIFMA. “Unscheduled Close Market Matrix.” <a href="https://sifma.org/resources/unscheduled-close-market-matrix">https://sifma.org/resources/unscheduled-close-market-matrix</a></li>
+    <li>ESMA. “One year to go for T+1 settlement: the regulatory framework is complete, now let’s make it happen.” 16 October 2026. <a href="https://esma.europa.eu/press-news/esma-news/one-year-go-t1-settlement-regulatory-framework-complete-now-lets-make-it">https://esma.europa.eu/press-news/esma-news/one-year-go-t1-settlement-regulatory-framework-complete-now-lets-make-it</a></li>
+    <li>GenLayer Documentation. “Introduction to Intelligent Contracts.” <a href="https://docs.genlayer.com/core-concepts/intelligent-contracts">https://docs.genlayer.com/core-concepts/intelligent-contracts</a></li>
+    <li>GenLayer Documentation. “The Equivalence Principle.” <a href="https://docs.genlayer.com/developers/intelligent-contracts/equivalence-principle">https://docs.genlayer.com/developers/intelligent-contracts/equivalence-principle</a></li>
+    <li>Brilliant Nodes. Settlement Calendar: code, README and evidence. <a href="https://github.com/brilliantnodes/settlement-calendar">https://github.com/brilliantnodes/settlement-calendar</a></li>
+    <li>Brilliant Nodes. Settlement Calendar, design note. <a href="https://github.com/brilliantnodes/settlement-calendar/blob/main/DESIGN.md">DESIGN.md</a></li>
+    <li>Brilliant Nodes. Reviews by separate AI agents, and what changed. <a href="https://github.com/brilliantnodes/settlement-calendar/blob/main/REVIEWS.md">REVIEWS.md</a></li>
+    <li>Brilliant Nodes. The contract and an example contract that uses it. <a href="https://github.com/brilliantnodes/settlement-calendar/blob/main/contracts/settlement_calendar.py">contracts/settlement_calendar.py</a>; <a href="https://github.com/brilliantnodes/settlement-calendar/blob/main/contracts/examples/settlement_deadline.py">contracts/examples/settlement_deadline.py</a></li>
+    <li>Brilliant Nodes. Scored results behind the results page. <a href="https://github.com/brilliantnodes/settlement-calendar/blob/main/docs/results.json">docs/results.json</a></li>
+    <li>Brilliant Nodes. Test-notice gallery score, 72 notices. <a href="https://github.com/brilliantnodes/settlement-calendar/blob/main/examples/gallery-score.json">examples/gallery-score.json</a></li>
+    <li>Brilliant Nodes. Real notices: the expected results written down before run 1, and the scores of runs 1 and 3. <a href="https://github.com/brilliantnodes/settlement-calendar/blob/main/eval/real-notices.json">eval/real-notices.json</a>; <a href="https://github.com/brilliantnodes/settlement-calendar/blob/main/examples/real-e1-score.json">examples/real-e1-score.json</a>; <a href="https://github.com/brilliantnodes/settlement-calendar/blob/main/examples/real-e3-score.json">examples/real-e3-score.json</a></li>
+    <li>Brilliant Nodes. Live check that an older notice cannot overrule a newer one, 7 of 7 checked on chain. <a href="https://github.com/brilliantnodes/settlement-calendar/blob/main/examples/demo-d2-check.json">examples/demo-d2-check.json</a></li>
+    <li>Brilliant Nodes. Date counting checked against QuantLib 1.44 and numpy, and the Taiwan typhoon days in QuantLib 1.44. <a href="https://github.com/brilliantnodes/settlement-calendar/blob/main/examples/crosscheck.json">examples/crosscheck.json</a>; <a href="https://github.com/brilliantnodes/settlement-calendar/blob/main/examples/static-exhibit.json">examples/static-exhibit.json</a></li>
+    <li>Brilliant Nodes. Planted-bug test, 136 of 136 caught, and test run summary, 512 passed. <a href="https://github.com/brilliantnodes/settlement-calendar/blob/main/examples/mutation-result.txt">examples/mutation-result.txt</a>; <a href="https://github.com/brilliantnodes/settlement-calendar/blob/main/examples/tests.txt">examples/tests.txt</a></li>
+    <li>Brilliant Nodes. Settlement Calendar results page and try-it. <a href="https://brilliantnodes.github.io/settlement-calendar/">https://brilliantnodes.github.io/settlement-calendar/</a></li>
+    <li>Brilliant Nodes. Settlement Calendar demo video. <a href="https://youtu.be/895zEz8pKyg">https://youtu.be/895zEz8pKyg</a></li>
+  </ol>
+
+  <p class="built"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><use href="#facet-mark"/></svg>Built by Brilliant Nodes on GenLayer</p>
+</article>
+</main>
+
+<footer class="foot">
+  <nav class="social" aria-label="Brilliant Nodes elsewhere">
+    <a href="https://x.com/brilliantnodes"><svg width="22" height="22" aria-hidden="true"><use href="#i-at"/></svg><span>X<small>@brilliantnodes</small></span></a>
+    <a href="https://www.youtube.com/@Brilliantnodes"><svg width="22" height="22" aria-hidden="true"><use href="#i-play"/></svg><span>YouTube<small>@Brilliantnodes</small></span></a>
+    <button type="button" class="copy-handle" data-copy="brilliantnodes" aria-label="Discord: brilliantnodes. Copy the username"><svg width="22" height="22" aria-hidden="true"><use href="#i-chat"/></svg><span>Discord<small><b>brilliantnodes</b><i class="copy-state"> · copy</i></small></span></button>
+    <a href="https://github.com/brilliantnodes"><svg width="22" height="22" aria-hidden="true"><use href="#i-code"/></svg><span>GitHub<small>brilliantnodes</small></span></a>
+    <a href="/#inquiry"><svg width="22" height="22" aria-hidden="true"><use href="#i-mail"/></svg><span>Email<small>bn@brilliantnodes.com</small></span></a>
+  </nav>
+  <p>© 2026 Brilliant Nodes. <a href="/">Home</a> · <a href="/validators.html">Validators</a> · <a href="/genlayer.html">GenLayer work</a> · <a href="/faq.html">FAQ</a> · <a href="/security.html">Security</a> · <a href="https://github.com/brilliantnodes">GitHub</a>. The video is the only outside content on this page; it loads from YouTube’s privacy-enhanced mode.</p>
+</footer>
+
+<svg class="sprite" aria-hidden="true">
+  <defs><linearGradient id="mark-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5E7A"/><stop offset=".5" stop-color="#FFB547"/><stop offset="1" stop-color="#3DDCFF"/></linearGradient></defs>
+  <symbol id="i-at" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.4"/><path d="M15.4 8.6v4.6a2.4 2.4 0 0 0 4.8 0V12a8.2 8.2 0 1 0-3.2 6.5"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.3l6 3.7-6 3.7z" fill="currentColor"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 5.5h11a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3h-2A1.5 1.5 0 0 1 2 13V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M18 9h2.5A1.5 1.5 0 0 1 22 10.5v6a1.5 1.5 0 0 1-1.5 1.5H19v2.5L16 18h-4"/></g></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></g></symbol>
+  <symbol id="facet-mark" viewBox="0 0 32 32">
+    <path d="M9 6h14l7 8-14 14L2 14z" fill="none" stroke="url(#mark-g)" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M2 14h28M9 6l3 8 4-8 4 8 3-8M12 14l4 14 4-14" fill="none" stroke="url(#mark-g)" stroke-width="1.2" stroke-linejoin="round" opacity=".8"/>
+  </symbol>
+</svg>
+</body>
+</html>
