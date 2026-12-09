@@ -25,6 +25,7 @@
 
 ## Research articles
 - [When a market closes at short notice, who tells the contracts?](https://www.brilliantnodes.com/research/settlement-calendar/): Settlement Calendar, a business-day calendar for contracts on GenLayer, changed only when most validators agree on an official closure notice; results, misses, methods and sources
+- [When a quiz catches an AI seller, who checks the quiz?](https://www.brilliantnodes.com/research/wrong-model-court/): Wrong Model Court, an appeal court for AI model audits on GenLayer; holds the buyer's money, AI validators strike unfair quiz questions and the money follows; live results on real audits with test tokens, limits, methods and sources
 
 ## Contact
 - Email: bn@brilliantnodes.com
