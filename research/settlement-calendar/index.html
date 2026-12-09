@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>When a market closes at short notice, who tells the contracts? · Brilliant Nodes</title>
 <meta name="description" content="Settlement Calendar: a business-day calendar for contracts on GenLayer, changed only when most validators agree on an official notice. Results and misses.">
@@ -93,7 +93,7 @@
   <p>The on-chain systems we looked at use a calendar file that someone updates, or give one administrator the power to mark closures by hand. The first misses surprise closures until the file is updated. The second asks everyone to trust one key.</p>
 
   <figure class="bleed">
-    <img src="img/settlement-calendar-closures.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Frame from our video, titled “Real closures, short notice”. Left card: 23 Oct 2026, Taiwan, stock market shut; typhoon; a standard open-source calendar still counts it as a business day. Right card: 9 Jan 2025, New York, stocks closed, payments open; national day of mourning, announced 10 days ahead. Subtitle: “A typhoon in Taiwan. A day of mourning in New York.”">
+    <img src="img/settlement-calendar-closures.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Frame from our video, titled “Real closures, short notice”. Left card: 23 Oct 2026, Taiwan, stock market shut; typhoon; a standard open-source calendar still counts it as a business day. Right card: 9 Jan 2025, New York, stocks closed, payments open; national day of mourning, announced 10 days ahead. Subtitle: “A typhoon in Taiwan. A day of mourning in New York.”">
     <figcaption>Two real closures, from our video. In Taiwan the whole stock market shut; in New York stocks closed while settlement and payments carried on.</figcaption>
   </figure>
 
@@ -102,118 +102,10 @@
   <p>Each market’s calendar is set up once, with its normal weekends and holidays and the official websites it trusts. After that nobody can edit it by hand, not even us. It changes only through official notices, and only like this:</p>
 
   <figure class="flowchart bleed" aria-labelledby="fc-cap">
-    <svg class="fc-wide" viewBox="0 0 960 370" role="img" aria-labelledby="fcw-title fcw-desc">
-      <title id="fcw-title">How a notice becomes a calendar change</title>
-      <desc id="fcw-desc">Step 1, official notice: the market’s own page, from the exchange, the depository or the payment system. Step 2, validators read it: each one fetches the page itself and reads it with its own AI model. Step 3, four questions: which market, which services close, confirmed or only “if”, and which day. Step 4, code checks: every quote is on the page word for word, and the date is in the quote. Then: do most validators give exactly the same answer? If yes, the calendar changes: contracts see the new dates, and the old answer stays on record. If no, or there is any doubt, nothing changes: the notice is refused, and anyone can send it again.</desc>
-      <defs>
-        <marker id="fw-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#CEC5D4"/></marker>
-        <marker id="fw-ahy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C6F36B"/></marker>
-        <marker id="fw-ahn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF5E7A"/></marker>
-      </defs>
-      <rect class="fc-box c1" x="1" y="14" width="214" height="176" rx="14"/>
-      <text class="fc-n" x="18" y="42">STEP 1</text>
-      <text class="fc-t" x="18" y="68">Official notice</text>
-      <text class="fc-s" x="18" y="96">The market’s own page:</text>
-      <text class="fc-s" x="18" y="117">the exchange, the</text>
-      <text class="fc-s" x="18" y="138">depository or the</text>
-      <text class="fc-s" x="18" y="159">payment system</text>
-      <path class="fc-a" d="M217 102H244" marker-end="url(#fw-ah)"/>
-      <rect class="fc-box c2" x="249" y="14" width="214" height="176" rx="14"/>
-      <text class="fc-n" x="266" y="42">STEP 2</text>
-      <text class="fc-t" x="266" y="68">Validators read it</text>
-      <text class="fc-s" x="266" y="96">Each one fetches the</text>
-      <text class="fc-s" x="266" y="117">page itself and reads</text>
-      <text class="fc-s" x="266" y="138">it with its own AI model</text>
-      <circle class="fc-v" cx="274" cy="166" r="7"/><circle class="fc-v" cx="296" cy="166" r="7"/><circle class="fc-v" cx="318" cy="166" r="7"/><circle class="fc-v" cx="340" cy="166" r="7"/><circle class="fc-v" cx="362" cy="166" r="7"/>
-      <path class="fc-a" d="M465 102H492" marker-end="url(#fw-ah)"/>
-      <rect class="fc-box c3" x="497" y="14" width="214" height="176" rx="14"/>
-      <text class="fc-n" x="514" y="42">STEP 3</text>
-      <text class="fc-t" x="514" y="68">Four questions</text>
-      <text class="fc-q" x="514" y="96">Which market?</text>
-      <text class="fc-q" x="514" y="117">Which services close?</text>
-      <text class="fc-q" x="514" y="138">Confirmed, or only “if”?</text>
-      <text class="fc-q" x="514" y="159">Which day?</text>
-      <path class="fc-a" d="M713 102H740" marker-end="url(#fw-ah)"/>
-      <rect class="fc-box c4" x="745" y="14" width="214" height="176" rx="14"/>
-      <text class="fc-n" x="762" y="42">STEP 4</text>
-      <text class="fc-t" x="762" y="68">Code checks</text>
-      <text class="fc-s" x="762" y="96">Every quote is on the</text>
-      <text class="fc-s" x="762" y="117">page, word for word;</text>
-      <text class="fc-s" x="762" y="138">the date is in the quote;</text>
-      <text class="fc-s" x="762" y="159">old notices can’t win</text>
-      <path class="fc-a" d="M852 192V220H480V246" marker-end="url(#fw-ah)"/>
-      <rect class="fc-box" x="356" y="252" width="248" height="82" rx="14"/>
-      <text class="fc-t" x="480" y="286" text-anchor="middle">Do most validators give</text>
-      <text class="fc-t" x="480" y="310" text-anchor="middle">exactly the same answer?</text>
-      <path class="fc-a y" d="M606 293H638" marker-end="url(#fw-ahy)"/>
-      <text class="fc-l y" x="611" y="283">yes</text>
-      <rect class="fc-yes" x="644" y="236" width="315" height="118" rx="14"/>
-      <text class="fc-t" x="662" y="270">The calendar changes</text>
-      <text class="fc-s" x="662" y="297">Contracts see the new dates;</text>
-      <text class="fc-s" x="662" y="318">the old answer stays on record</text>
-      <text class="fc-s" x="662" y="339">for “what did it say then?”</text>
-      <path class="fc-a n" d="M354 293H322" marker-end="url(#fw-ahn)"/>
-      <text class="fc-l n" x="324" y="283">no</text>
-      <rect class="fc-no" x="1" y="236" width="315" height="118" rx="14"/>
-      <text class="fc-t" x="19" y="270">Nothing changes</text>
-      <text class="fc-s" x="19" y="297">No majority, or any doubt: the</text>
-      <text class="fc-s" x="19" y="318">notice is refused, and anyone</text>
-      <text class="fc-s" x="19" y="339">can send it again</text>
-    </svg>
-    <svg class="fc-tall" viewBox="0 0 360 862" role="img" aria-labelledby="fct-title fct-desc">
-      <title id="fct-title">How a notice becomes a calendar change</title>
-      <desc id="fct-desc">Step 1, official notice from the exchange, the depository or the payment system. Step 2, each validator fetches the page itself and reads it with its own AI model. Step 3, four questions: which market, which services close, confirmed or only “if”, which day. Step 4, code checks that every quote is on the page word for word and the date is in the quote. Then: do most validators give exactly the same answer? Yes: the calendar changes and the old answer stays on record. No, or any doubt: nothing changes, and anyone can send the notice again.</desc>
-      <defs>
-        <marker id="ft-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#CEC5D4"/></marker>
-        <marker id="ft-ahy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C6F36B"/></marker>
-        <marker id="ft-ahn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF5E7A"/></marker>
-      </defs>
-      <rect class="fc-box c1" x="1" y="1" width="358" height="108" rx="14"/>
-      <text class="fc-n" x="18" y="28">STEP 1</text>
-      <text class="fc-t" x="18" y="53">Official notice</text>
-      <text class="fc-s" x="18" y="78">The market’s own page: the exchange,</text>
-      <text class="fc-s" x="18" y="98">the depository or the payment system</text>
-      <path class="fc-a" d="M180 111V135" marker-end="url(#ft-ah)"/>
-      <rect class="fc-box c2" x="1" y="141" width="358" height="108" rx="14"/>
-      <text class="fc-n" x="18" y="168">STEP 2</text>
-      <text class="fc-t" x="18" y="193">Validators read it</text>
-      <text class="fc-s" x="18" y="218">Each one fetches the page itself and</text>
-      <text class="fc-s" x="18" y="238">reads it with its own AI model</text>
-      <path class="fc-a" d="M180 251V275" marker-end="url(#ft-ah)"/>
-      <rect class="fc-box c3" x="1" y="281" width="358" height="150" rx="14"/>
-      <text class="fc-n" x="18" y="308">STEP 3</text>
-      <text class="fc-t" x="18" y="333">Four questions</text>
-      <text class="fc-q" x="18" y="358">Which market?</text>
-      <text class="fc-q" x="18" y="379">Which services close?</text>
-      <text class="fc-q" x="18" y="400">Confirmed, or only “if”?</text>
-      <text class="fc-q" x="18" y="421">Which day?</text>
-      <path class="fc-a" d="M180 433V457" marker-end="url(#ft-ah)"/>
-      <rect class="fc-box c4" x="1" y="463" width="358" height="108" rx="14"/>
-      <text class="fc-n" x="18" y="490">STEP 4</text>
-      <text class="fc-t" x="18" y="515">Code checks</text>
-      <text class="fc-s" x="18" y="540">Every quote is on the page, word for</text>
-      <text class="fc-s" x="18" y="560">word; the date is in the quote</text>
-      <path class="fc-a" d="M180 573V597" marker-end="url(#ft-ah)"/>
-      <rect class="fc-box" x="30" y="603" width="300" height="70" rx="14"/>
-      <text class="fc-t" x="180" y="633" text-anchor="middle">Do most validators give</text>
-      <text class="fc-t" x="180" y="656" text-anchor="middle">exactly the same answer?</text>
-      <path class="fc-a n" d="M150 675V692H86V712" marker-end="url(#ft-ahn)"/>
-      <text class="fc-l n" x="96" y="707">no</text>
-      <path class="fc-a y" d="M210 675V692H274V712" marker-end="url(#ft-ahy)"/>
-      <text class="fc-l y" x="240" y="707">yes</text>
-      <rect class="fc-no" x="1" y="718" width="171" height="142" rx="14"/>
-      <text class="fc-t" x="14" y="748">Nothing</text>
-      <text class="fc-t" x="14" y="770">changes</text>
-      <text class="fc-s" x="14" y="796">Refused; anyone</text>
-      <text class="fc-s" x="14" y="816">can send the</text>
-      <text class="fc-s" x="14" y="836">notice again</text>
-      <rect class="fc-yes" x="188" y="718" width="171" height="142" rx="14"/>
-      <text class="fc-t" x="201" y="748">The calendar</text>
-      <text class="fc-t" x="201" y="770">changes</text>
-      <text class="fc-s" x="201" y="796">Contracts see the</text>
-      <text class="fc-s" x="201" y="816">new dates; the old</text>
-      <text class="fc-s" x="201" y="836">answer is kept</text>
-    </svg>
+    <picture>
+      <source media="(max-width: 700px)" srcset="img/settlement-calendar-flowchart-tall.jpg">
+      <img src="img/settlement-calendar-flowchart.jpg" width="1812" height="700" loading="lazy" decoding="async" alt="Step 1, official notice: the market’s own page, from the exchange, the depository or the payment system. Step 2, validators read it: each one fetches the page itself and reads it with its own AI model. Step 3, four questions: which market, which services close, confirmed or only “if”, and which day. Step 4, code checks: every quote is on the page word for word, and the date is in the quote. Then: do most validators give exactly the same answer? If yes, the calendar changes: contracts see the new dates, and the old answer stays on record. If no, or there is any doubt, nothing changes: the notice is refused, and anyone can send it again.">
+    </picture>
     <figcaption id="fc-cap">How one official notice becomes a calendar change. AI models do the reading in step 3; plain code does the checking in step 4 and all of the date counting.</figcaption>
   </figure>
 
@@ -228,7 +120,7 @@
   <p>Two more rules keep the calendar honest over time. A newer notice always wins over an older one, whatever order they are read in, so re-sending an old notice changes nothing. And the calendar keeps its history: a contract can ask what the calendar said at any past moment, such as the minute a trade was booked.</p>
 
   <figure class="bleed">
-    <img src="img/settlement-calendar-validators.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Diagram from our video. A notice card marked “Example · made-up market” reads “Lunaria Central Depository: settlement closed Tue 8 Dec (storm)”. Lines fan out to five validator boxes: three show ticks and two show crosses. The three ticks lead to a green box, “8 Dec: settlement closed”. Labels underneath: “Official notice”, “Validators read it, each on their own”, “Most agree (3 of 5)”.">
+    <img src="img/settlement-calendar-validators.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Diagram from our video. A notice card marked “Example · made-up market” reads “Lunaria Central Depository: settlement closed Tue 8 Dec (storm)”. Lines fan out to five validator boxes: three show ticks and two show crosses. The three ticks lead to a green box, “8 Dec: settlement closed”. Labels underneath: “Official notice”, “Validators read it, each on their own”, “Most agree (3 of 5)”.">
     <figcaption>Most, not all. In this made-up example three of five validators agree, which is enough. In our real tests some records also passed by 3 votes to 2.</figcaption>
   </figure>
 
@@ -238,7 +130,7 @@
   <p>The old answer is not lost. Asked “as of” a moment before the notice was recorded, the calendar still gives 8 December. Anyone can see what was known, and when.</p>
 
   <figure class="bleed">
-    <img src="img/settlement-calendar-calendar.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Screen from our results page, with a yellow “Made-up market” badge and the title “Example market: a trade on the 7th now settles on the 9th”. A December 2026 calendar shows 7, 8 and 9 December highlighted: 8 December is marked closed and 9 December carries a red dot for the new settlement day. Subtitle: “while the exchange keeps trading.”">
+    <img src="img/settlement-calendar-calendar.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Screen from our results page, with a yellow “Made-up market” badge and the title “Example market: a trade on the 7th now settles on the 9th”. A December 2026 calendar shows 7, 8 and 9 December highlighted: 8 December is marked closed and 9 December carries a red dot for the new settlement day. Subtitle: “while the exchange keeps trading.”">
     <figcaption>The calendar view on our results page, rebuilt from the events recorded on GenLayer Studio, GenLayer’s test network. Settlement is closed on the 8th; trading is not.</figcaption>
   </figure>
 
@@ -298,9 +190,9 @@
   <h2 id="try">See it and try it</h2>
   <figure class="bleed">
     <div class="video">
-      <iframe src="https://www.youtube-nocookie.com/embed/895zEz8pKyg" title="Settlement Calendar: demo video, 45 seconds" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <iframe src="https://www.youtube.com/embed/895zEz8pKyg" title="Settlement Calendar: demo video, 45 seconds" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
-    <figcaption>Our 45-second demo video. It plays from YouTube’s privacy-enhanced mode (youtube-nocookie.com). <a href="https://youtu.be/895zEz8pKyg">Watch it on YouTube</a>.</figcaption>
+    <figcaption>Our 45-second demo video. <a href="https://youtu.be/895zEz8pKyg">Watch it on YouTube</a>.</figcaption>
   </figure>
   <ul class="trylinks">
     <li><a href="https://brilliantnodes.github.io/settlement-calendar/">Results page and try-it</a><span>Make your own copy of the example calendar, on a made-up market</span></li>

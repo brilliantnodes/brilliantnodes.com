@@ -516,6 +516,7 @@ html:not(.js) .inq-open button{display:none}
 /* the flow diagram: a wide drawing on large screens, a tall one on phones */
 .flowchart{padding:clamp(14px,2.2vw,26px);border-radius:18px;border:1px solid var(--line);background:radial-gradient(90% 120% at 50% 0%,rgba(156,123,255,.10),transparent 70%),var(--raise)}
 .flowchart svg{display:block;width:100%;height:auto}
+.flowchart img{border:0!important;border-radius:10px;background:none}
 .flowchart figcaption{margin-top:14px}
 .fc-tall{display:none!important}
 .fc-box{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
