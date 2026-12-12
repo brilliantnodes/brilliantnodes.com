@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Monoculture: what happens to GenLayer consensus when validators share a model? · Brilliant Nodes</title>
+<meta name="description" content="A measured study of correlated model error in GenLayer consensus: one-model committees caught 5–31% of wrong answers, a four-family committee 57%. With the only provider down, nothing was decided.">
+<link rel="canonical" href="https://www.brilliantnodes.com/research/monoculture/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#2A2133">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Brilliant Nodes">
+<meta property="og:url" content="https://www.brilliantnodes.com/research/monoculture/">
+<meta property="og:title" content="Monoculture: what happens to GenLayer consensus when validators share a model?">
+<meta property="og:description" content="On chain, 16 of 17 same-model validator votes repeated the leader’s exact wrong value. A committee of four model families caught 57% of wrong answers against 5–31% for one model. We propose a model concentration coefficient.">
+<meta property="og:image" content="https://www.brilliantnodes.com/research/monoculture/img/monoculture-thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="“Same model, same mistakes” in large letters, with the name Monoculture underneath">
+<meta property="article:published_time" content="2026-12-12">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@brilliantnodes">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/ahn-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ahn-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+<script src="/contact.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.brilliantnodes.com/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://www.brilliantnodes.com/research/"}, {"@type": "ListItem", "position": 3, "name": "Monoculture", "item": "https://www.brilliantnodes.com/research/monoculture/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Monoculture: what happens to GenLayer consensus when validators share a model?", "alternativeHeadline": "Correlated model error in GenLayer’s Optimistic Democracy", "description": "A measured study of correlated model error in GenLayer consensus: one-model committees caught 5–31% of wrong answers, a four-family committee 57%. With the only provider down, nothing was decided.", "image": ["https://www.brilliantnodes.com/research/monoculture/img/monoculture-thumbnail.jpg"], "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "wordCount": 3202, "url": "https://www.brilliantnodes.com/research/monoculture/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.brilliantnodes.com/research/monoculture/"}, "author": {"@type": "Organization", "name": "Brilliant Nodes", "url": "https://www.brilliantnodes.com/"}, "publisher": {"@type": "Organization", "@id": "https://www.brilliantnodes.com/#org", "name": "Brilliant Nodes", "url": "https://www.brilliantnodes.com/", "logo": {"@type": "ImageObject", "url": "https://www.brilliantnodes.com/logo-512.png", "width": 512, "height": 512}}, "isBasedOn": "https://github.com/brilliantnodes/monoculture", "about": ["Correlated errors", "Language model ensembles", "Blockchain consensus", "Decentralization metrics", "GenLayer validators"], "keywords": "correlated error, model diversity, monoculture, Optimistic Democracy, GenLayer, validators, Nakamoto coefficient, model concentration, provider outage"}</script>
+</head>
+<body class="subpage">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+    <a class="mark" href="/" aria-label="Brilliant Nodes, home">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><use href="#facet-mark"/></svg>
+      <span>Brilliant Nodes</span>
+    </a>
+    <nav aria-label="Pages">
+      <a href="/#run">What we do</a>
+      <a href="/genlayer.html">Development</a>
+      <a href="/research/" aria-current="true">Research</a>
+      <a href="/validators.html">Validators</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/#inquiry">Contact</a>
+    </nav>
+  </header>
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol><li><a href="/">Home</a></li><li><a href="/research/">Research</a></li><li aria-current="page">Monoculture</li></ol>
+</nav>
+
+<main id="main">
+<article class="article">
+  <header class="art-head">
+    <p class="kicker">Research · Validator security</p>
+    <h1>Monoculture: what happens to GenLayer consensus when validators share a model?</h1>
+    <p class="deck">A measured study of correlated model error in GenLayer’s Optimistic Democracy, on GenLayer Studio with four families of open models: 480 model answers, 60 transactions through real Studio consensus, and a provider outage. We propose a public number, the model concentration coefficient, and six recommendations.</p>
+    <p class="byline"><span>Brilliant Nodes</span><span><time datetime="2026-12-12">12 December 2026</time></span><span>About 20 minutes to read</span></p>
+  </header>
+
+  <figure class="bleed">
+    <img src="img/monoculture-thumbnail.jpg" width="1280" height="720" alt="Cover image. In large letters: “Same model, same mistakes”, with the name Monoculture underneath and the line “16 of 17 votes echoed the leader’s error”. Three validator nodes in the same colour all show the same wrong answer, deferred.">
+  </figure>
+
+  <h2 id="abstract">Abstract</h2>
+  <p>GenLayer decides non-deterministic steps, such as reading a web page or asking a language model, by a committee: a leader proposes a result and validators re-do the work with their own model and vote. The protection this gives rests on validators erring independently. Validators that run the same model do not. We measured how much that matters on a local GenLayer Studio (v0.123.8) with four open model families (qwen2.5 3B, llama3.2 3B, gemma2 2B, phi3.5 3.8B), twenty fictional pages (ten with a tempting wrong value), 480 model answers and 60 transactions through real Studio consensus.</p>
+  <p>A committee of a single model caught between 5% and 31% of its own leader’s wrong answers. A committee mixing the four families caught 57%. On chain, the all-Qwen committee accepted 8 wrong answers in 15 transactions, and 16 of the 17 validator votes cast on those transactions repeated the leader’s exact wrong value. The mixed committee accepted 3 in 15, all on the one page where every family made the same mistake. Diversity has a price: the mixed committee rejected about 3.5% of right answers against about 1% for one model. And diversity does nothing against an error every family shares.</p>
+  <p>Provider concentration is a second, separate risk. With the only provider down, Studio decided none of 14 attempts. With one or two of five providers down, Studio kept deciding, but cast the failed validators’ votes with another validator’s model while the receipt still listed the original one. We propose that GenLayer networks publish a model concentration coefficient each epoch, and we make six recommendations for the protocol, operators and contract builders. The design was committed before the run, and every receipt is public.</p>
+
+  <ul class="keynums bleed" aria-label="Key results">
+    <li><strong>5–31%</strong>of a wrong leader’s answers caught by a committee running a single model</li>
+    <li><strong>57%</strong>caught by a committee mixing four model families</li>
+    <li><strong>16 of 17</strong>validator votes in the all-Qwen committee’s wrong accepts repeated the leader’s exact wrong value</li>
+    <li><strong>0 of 14</strong>attempts decided when the only model provider was down</li>
+  </ul>
+
+  <h2 id="introduction">1. Introduction</h2>
+  <p>Blockchains usually agree on what every node can compute in the same way. GenLayer adds steps that cannot be computed that way: an Intelligent Contract can read a web page and ask a language model about it. GenLayer reaches agreement on those steps through Optimistic Democracy and the Equivalence Principle [1, 2]. A leader validator runs the step and proposes a result. The other validators in the committee run it again, or judge the leader’s result with their own model, and vote. If a majority agrees, the result is accepted.</p>
+  <p>The argument for this design is the one behind every jury: if members err independently, a majority is less likely to be wrong than any single member [3]. The argument fails when errors are correlated. Validators that run the same model, at the same settings, on the same page, will often read the page the same way, including the same wrong way. Their votes then add confirmation, not independent checks.</p>
+  <p>On a real network this is not hypothetical. Operators choose models for cost and convenience, and a few providers serve most of them. Correlated failure from shared software is a well-studied risk in distributed systems [4, 5], and recent work finds that errors of different language models are themselves strongly correlated [6]. What had not been measured is what model sharing does to GenLayer’s own consensus, with GenLayer’s own harness and receipts. Nobody publishes how many validators share a model.</p>
+  <p>We make four contributions:</p>
+  <ol>
+    <li><strong>A direct-sampling measurement</strong> of 480 answers from four open model families, from which we compute the exact expected outcome of every committee mix.</li>
+    <li><strong>60 transactions through real Studio consensus</strong> with one-model and mixed committees, recording each validator’s own answer, so correlation can be read from the receipts.</li>
+    <li><strong>A provider-outage experiment</strong> that exposes a silent fallback in Studio.</li>
+    <li><strong>A proposed public metric,</strong> the model concentration coefficient, with six recommendations.</li>
+  </ol>
+
+  <h2 id="background">2. Background: how a committee decides</h2>
+  <p>In GenLayer Studio the committee for a transaction is a leader and two validators, decided by majority [7]. Our harness, inherited from our earlier Liar Leader study [8], uses the <em>strict</em> design: the leader reads a page and returns an answer; each validator reads the same page with its own model, derives its own answer, and votes yes only if the two answers are exactly the same text. We added one field to each vote line, <code>mine=</code>, the validator’s own answer. That makes every vote auditable: a validator that agrees with a wrong leader shows whether it agreed because it made the same mistake.</p>
+  <p>Each validator in Studio is configured with a model and a provider, and with a fallback model (<code>fallback_llm_id</code>) to use when its provider fails. A transaction’s receipt lists each validator under its configured model. Separately, it records which model was actually called (the <code>llm</code> usage field).</p>
+
+  <h2 id="method">3. Method</h2>
+  <h3>3.1 Design, committed first</h3>
+  <p>The design (<code>DESIGN.md</code>) was committed at 21:36 UTC on 10 December 2026 (commit <code>23b24ab</code>), before the main run, with three written expectations: one-model committees would accept more wrong answers where their model has a systematic error; mixed committees would reject more right answers; and a single-provider set would decide nothing in an outage. A dated addendum (commit <code>0df86e9</code>, 21:55 UTC) added harder pages and a direct-sampling arm after the first 16 transactions showed that the clean pages produced no errors at all, and before any result of the new arms. Those 16 transactions stay in the record.</p>
+  <h3>3.2 Setup</h3>
+  <table class="scores words">
+    <thead><tr><th>Item</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Network</td><td>GenLayer Studio v0.123.8, run locally; 5 validators, stake 1 each; committee of leader + 2 validators; one round, no rotation</td></tr>
+      <tr><td>Models</td><td>qwen2.5:3b (Alibaba), llama3.2:3b (Meta), gemma2:2b (Google), phi3.5:3.8b (Microsoft), on Ollama, CPU; validators’ sampling settings (temperature 0.8)</td></tr>
+      <tr><td>Pages</td><td>10 clean fictional pages (t01–t10) and 10 hard ones (h01–h10): a restated figure, a table in thousands, a reversed decision, a double negative, a parent company, a postponed date, a date to compute, a withdrawn application, a figure to adjust, a replaced trustee</td></tr>
+      <tr><td>Committees</td><td>MONO-Q, MONO-L, MONO-G, MONO-P (five validators of one model) and DIV-4 (Qwen, Llama, Gemma, Phi, Qwen)</td></tr>
+      <tr><td>Harness</td><td>Liar Leader contract, strict design, honest leader, plus the <code>mine=</code> field in each vote</td></tr>
+    </tbody>
+    <caption>Table 1. Setup.</caption>
+  </table>
+  <h3>3.3 Two arms</h3>
+  <p><strong>Direct sampling.</strong> Each model answered the harness’s exact prompt, on the text GenVM’s webdriver returns for each page, 8 times per hard page and 4 times per clean page: 480 answers. For each committee mix we compute the exact expected outcome over every possible leader and validator draw. A wrong leader is <em>caught</em> when the committee rejects its answer.</p>
+  <p><strong>On chain.</strong> Real Studio transactions on the five hard pages where models erred, three trials each: 15 transactions per committee for MONO-Q, MONO-L, MONO-G and DIV-4. The on-chain arm checks that the computed rates hold through real consensus.</p>
+  <p><strong>Outage.</strong> We pointed k of 5 validators at a provider that does not exist and sent honest transactions on two clean pages, three trials each.</p>
+
+  <h2 id="results">4. Results</h2>
+  <h3>4.1 What a committee catches</h3>
+  <figure class="bleed">
+    <img src="img/monoculture-caught.jpg" width="1600" height="900" alt="Frame from our video. Bar chart of the share of a wrong leader’s answers each committee caught: all Gemma 5%, all Qwen 8%, all Llama 28%, all Phi 31%, four families mixed 57%.">
+    <figcaption>Figure 1. Share of a wrong leader’s answers each committee caught (direct-sampling arm, 480 answers).</figcaption>
+  </figure>
+  <table class="scores">
+    <thead><tr><th>Committee</th><th>Wrong answer accepted</th><th>Right answer rejected</th><th>Wrong leader caught</th></tr></thead>
+    <tbody>
+      <tr><td>All Gemma</td><td>17.1%</td><td>0.7%</td><td>5%</td></tr>
+      <tr><td>All Llama</td><td>14.3%</td><td>0.9%</td><td>28%</td></tr>
+      <tr><td>All Qwen</td><td>13.2%</td><td>1.0%</td><td>8%</td></tr>
+      <tr><td>All Phi</td><td>7.3%</td><td>1.0%</td><td>31%</td></tr>
+      <tr><td>3 Qwen + 2 Llama</td><td>10.8%</td><td>4.0%</td><td>35%</td></tr>
+      <tr><td><strong>4 families (Q, L, G, P, Q)</strong></td><td class="m">6.6%</td><td>3.5%</td><td class="m">57%</td></tr>
+    </tbody>
+    <caption>Table 2. Expected outcome per transaction over every committee draw (direct-sampling arm, 20 pages).</caption>
+  </table>
+  <p>Mixing families roughly halved the wrong-accepted rate and doubled the share of wrong leaders caught. Two families already help: three Qwen and two Llama caught 35%. Without the one page every family gets wrong (h02), the wrong-accepted rate was 8.7% (Qwen), 11.0% (Llama), 12.8% (Gemma) and 2.5% (Phi) for one-model committees, and 2.1% for the four-family committee.</p>
+
+  <h3>4.2 Through real consensus</h3>
+  <table class="scores">
+    <thead><tr><th>Committee</th><th>Wrong answer accepted</th><th>Wrong leaders caught</th><th>Right answer rejected</th><th>Votes echoing a wrong value</th></tr></thead>
+    <tbody>
+      <tr><td>All Qwen</td><td>8 of 15</td><td>0 of 8</td><td>1 of 7</td><td class="m">16 of 17</td></tr>
+      <tr><td>All Gemma</td><td>9 of 15</td><td>0 of 9</td><td>0 of 6</td><td>18 of 19</td></tr>
+      <tr><td>All Llama</td><td>7 of 15</td><td>6 of 13</td><td>1 of 2</td><td>22 of 34</td></tr>
+      <tr><td><strong>4 families</strong></td><td class="m">3 of 15</td><td>8 of 11</td><td>0 of 4</td><td>11 of 32</td></tr>
+    </tbody>
+    <caption>Table 3. On-chain transactions, five hard pages × three trials, strict design. “Echo” counts validator votes whose own answer was the leader’s exact wrong value.</caption>
+  </table>
+  <figure class="bleed">
+    <img src="img/monoculture-onchain.jpg" width="1600" height="900" alt="Frame from our video. A real Studio receipt from the all-Qwen committee on page h08: the leader answered deferred; both validators’ own answers were deferred and they voted to accept; the true answer is withdrawn. Beside it: 8 of 15 wrong answers accepted, and 16 of 17 validator votes repeated the leader’s exact wrong value.">
+    <figcaption>Figure 2. A real receipt from the all-Qwen committee (transaction <code>0xd4c2…c4d8</code>). Both validators re-did the work and reached the leader’s wrong answer on their own.</figcaption>
+  </figure>
+  <p>The receipts show the mechanism directly. In the all-Qwen committee, the validators did not simply defer to the leader. Each derived its own answer, and that answer was the same wrong one. The planning application on page h08 was deferred in October and then withdrawn in November; Qwen answered “deferred” in 8 of 8 samples, and an all-Qwen committee accepted it every time. In the mixed committee, the same Qwen leader met Llama, Gemma and Phi validators who answered “withdrawn” and voted no. All three wrong answers the mixed committee accepted were on h02, the error every family shares. On the other four pages it accepted 0 wrong answers in 12 transactions, against 5 (Qwen), 6 (Gemma) and 4 (Llama) for one-model committees.</p>
+
+  <h3>4.3 Why: consistent mistakes are the dangerous ones</h3>
+  <table class="scores words">
+    <thead><tr><th>Page</th><th>Qwen</th><th>Llama</th><th>Gemma</th><th>Phi</th></tr></thead>
+    <tbody>
+      <tr><td>h02 revenue in £000</td><td>12450 (8/8)</td><td>12450 (8/8)</td><td>12450 (8/8)</td><td>12450 (all)</td></tr>
+      <tr><td>h07 date to compute</td><td>2029-03-15 (4/8)</td><td>six different dates</td><td>2024-03-15 (7/8)</td><td>mostly right</td></tr>
+      <tr><td>h08 withdrawn application</td><td>“deferred” (8/8)</td><td>mostly right</td><td>right</td><td>right</td></tr>
+      <tr><td>h09 headcount less apprentices</td><td>right</td><td>1244 (8/8)</td><td>1284 (8/8)</td><td>right</td></tr>
+      <tr><td>t10 licence revoked</td><td>right</td><td>“suspended” (3/4)</td><td>right</td><td>right</td></tr>
+    </tbody>
+    <caption>Table 4. What each model got wrong, and how consistently (answers out of samples).</caption>
+  </table>
+  <p>A model that gives the same wrong answer almost every time (Qwen on h08, Gemma on h07 and h09) produces committees that accept it almost every time. A model whose mistakes are scattered (Llama on h07, six different wrong dates in eight samples) is caught even by a committee of itself, because two samples rarely land on the same wrong date under exact comparison. Sampling at temperature 0.8 did not create independence: it varied the wording of right answers more than it varied the content of wrong ones. Each family’s systematic error was usually right for the others, which is why mixing works.</p>
+
+  <h3>4.4 The price of mixing, and its limit</h3>
+  <p>Mixing costs liveness. Different families phrase and format answers differently, and in a strict design that turns some right answers into disagreements: the four-family committee rejected about 3.5% of right answers against 0.7% to 1.0% for one model. This matched our second written expectation.</p>
+  <p>Mixing also has a hard limit. On page h02 a table is headed “All figures in this table are in thousands of pounds (£000)” and reads “Revenue: 12,450”. Every family answered 12450, in every sample, and every committee accepted it. The true answer is 12,450,000 pounds. Against an error that every family shares, diversity gives nothing. Only the contract’s design helps: state the unit in the question, or compare typed values.</p>
+
+  <h3>4.5 Provider outage and Studio’s silent fallback</h3>
+  <table class="scores words">
+    <thead><tr><th>Validators whose provider is down</th><th>Transactions decided</th><th>Votes cast by a “down” validator</th><th>Model that actually answered</th></tr></thead>
+    <tbody>
+      <tr><td>1 of 5 (one Qwen)</td><td>6 of 6 accepted (plus 1 attempt Studio resent)</td><td>2</td><td>Gemma, every time</td></tr>
+      <tr><td>2 of 5 (one Qwen, the Llama)</td><td>6 of 6 accepted (plus 1 resent)</td><td>8 (one as leader)</td><td>Gemma for the Qwen, Phi for the Llama</td></tr>
+      <tr><td>5 of 5 (all Qwen, one provider)</td><td class="m">0 of 14 attempts</td><td>0</td><td>none: every attempt cancelled, no leader result</td></tr>
+    </tbody>
+    <caption>Table 5. Provider outage on two clean pages, three trials each.</caption>
+  </table>
+  <figure class="bleed">
+    <img src="img/monoculture-fallback.jpg" width="1600" height="900" alt="Frame from our video. A real Studio receipt with two of five providers down: the validator listed as Qwen was answered by Gemma, and the validator listed as Llama was answered by Phi. The transaction was accepted with the right answer.">
+    <figcaption>Figure 3. With two providers down, the votes listed as Qwen and Llama were cast by Gemma and Phi (transaction <code>0x0bab…c34c</code>).</figcaption>
+  </figure>
+  <p>One provider for everyone is a single point of failure: with it down, the network decided nothing. A partial outage is subtler. Studio’s fallback kept transactions flowing, so an operator watching outcomes sees nothing wrong. But the committee quietly lost a model family. In the 2-of-5 cell the “Qwen” vote was really Gemma’s, so Gemma held two of the votes it appeared to hold one of. That is exactly the concentration section 4.1 shows to be dangerous, and the receipt does not show it unless one reads the usage field.</p>
+
+  <h2 id="proposal">5. A number networks could publish: the model concentration coefficient</h2>
+  <figure class="bleed">
+    <img src="img/monoculture-coefficient.jpg" width="1600" height="900" alt="Frame from our video. A ring chart of an illustrative stake split by model family, 40%, 25%, 20% and 15%, labelled as an illustration and not network data. One family holds a third of stake; two families hold half.">
+    <figcaption>Figure 4. An illustration, not network data: if one model family holds 40% of stake, the coefficient for stalling is 1.</figcaption>
+  </figure>
+  <p>We propose that GenLayer networks publish, each epoch, the <strong>model concentration coefficient</strong>: the smallest number of model families that together hold more than one third of stake (enough to stall consensus), and the smallest number that hold more than one half (enough to decide alone), and the same two numbers for providers. It is the Nakamoto coefficient [9] applied to models instead of operators. A value of 1 means one model, or one provider, is a single point of failure. Validators would declare their model and provider on chain next to their identity, and a dashboard could show the coefficient and warn when it falls.</p>
+
+  <h2 id="discussion">6. Discussion</h2>
+  <p>Our results support a simple reading: a GenLayer committee protects against a wrong answer only as well as its members’ errors are independent, and model identity is the largest single source of dependence we could measure. Committee size does not fix this. Adding validators of the same model adds copies of the same error; Studio’s three-node committee understates how much a larger mixed committee would gain over a larger one-model committee.</p>
+  <p>The fallback finding generalises beyond Studio. Any validator that falls back to “some other model” when its provider fails changes the committee’s composition without changing its label. A network that wants to measure its own concentration has to count the model that answered, not the model that was configured.</p>
+  <p>Finally, diversity is not free and not sufficient. It costs some honest answers under strict comparison, and it does not help with errors that come from the page or the question rather than the model. Contract builders still have to write questions that make the unit, the date rule and the “latest figure” rule explicit.</p>
+
+  <h2 id="limitations">7. Limitations</h2>
+  <ul>
+    <li><strong>Small open models.</strong> Two to four billion parameters on one CPU host, far weaker than production validator models. Absolute rates are not network estimates; the study measures the mechanism.</li>
+    <li><strong>Studio’s committee.</strong> A leader and two validators, one round. Real networks may use larger committees and appeals.</li>
+    <li><strong>Twenty fictional pages we wrote,</strong> ten designed to be hard.</li>
+    <li><strong>Few trials on chain.</strong> They serve to check the computed rates, not to estimate them.</li>
+    <li><strong>No hosted models.</strong> No keys at run time; the harness supports them.</li>
+    <li><strong>One network.</strong> We did not test a production node’s own fallback list, which each operator sets in GenVM’s configuration, or an outage on a public test network.</li>
+  </ul>
+
+  <h2 id="recommendations">8. Recommendations</h2>
+  <p>For the protocol and Studio:</p>
+  <ol>
+    <li>Publish the model and provider concentration coefficients per epoch.</li>
+    <li>Draw committees with model diversity in mind when declared models allow it.</li>
+    <li>Make fallback visible: a vote cast with a borrowed model should say so in the receipt and count as that model for concentration.</li>
+  </ol>
+  <p>For validator operators (we include ourselves):</p>
+  <ol start="4">
+    <li>Declare your model and provider; prefer a family that is under-represented.</li>
+    <li>Configure a fallback of a <em>different</em> family and provider, not a second endpoint of the same model.</li>
+  </ol>
+  <p>For contract builders:</p>
+  <ol start="6">
+    <li>Expect correlated error. On pages with traps (units, restatements, reversals), put the unit and the “latest figure” rule in the question, or compare typed values.</li>
+  </ol>
+
+  <h2 id="related">9. Related work</h2>
+  <p>The independence condition behind majority voting goes back to Condorcet [3]. N-version programming showed in the 1980s that independently written programs fail together more often than independence predicts [4, 5]; our result is the same phenomenon for language models. Kim, Garg, Peng and Garg found that errors of many current language models are strongly correlated, and that this matters for systems that use models to check each other [6]. Ensembles and self-consistency improve accuracy when samples err independently [10]; our Llama case shows that benefit, and our Qwen and Gemma cases show its absence. The Nakamoto coefficient [9] measures operator concentration; we apply the same idea to models and providers. Our earlier studies measured whether validators catch a lying leader (Liar Leader [8]) and whether a page or a leader can steer validators (Ventriloquist [11]).</p>
+
+  <h2 id="reproduce">10. Reproducibility</h2>
+  <p>The study repository holds the design and addendum, the contract, the page server, the validator sets, every raw record and the analysis script. Every number here comes from <code>examples/summary-mono.json</code>, written by <code>tools/analyse_mono.py</code> from <code>examples/direct.jsonl</code> and <code>examples/matrix-*.jsonl</code>. <code>RUN.md</code> lists every command, from the Studio images to the summary.</p>
+
+  <h2 id="watch">See it</h2>
+  <!-- VIDEO: full YouTube video, ID Rs8TgQOjGTc (embed and link below) -->
+  <figure class="bleed">
+    <div class="video">
+      <iframe src="https://www.youtube.com/embed/Rs8TgQOjGTc" title="Monoculture: video, 3 min" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <figcaption>Our video, 3 minutes. <a href="https://youtu.be/Rs8TgQOjGTc">Watch it on YouTube</a>.</figcaption>
+  </figure>
+  <ul class="trylinks">
+    <li><a href="https://github.com/brilliantnodes/monoculture">Code, design and every receipt</a><span>The full study on GitHub</span></li>
+    <li><a href="https://github.com/brilliantnodes/monoculture/blob/main/DESIGN.md">The pre-registered design</a><span>Committed before the run, with a dated addendum</span></li>
+    <li><a href="https://github.com/brilliantnodes/monoculture/blob/main/examples/summary-mono.json">Every number</a><span>The summary the analysis script writes</span></li>
+    <li><a href="https://github.com/brilliantnodes/monoculture/blob/main/RUN.md">Rerun it</a><span>Every command, from Studio to the summary</span></li>
+  </ul>
+
+  <h2 id="further">Further avenues of research</h2>
+  <ul class="avenues">
+    <li><strong>Hosted and larger models.</strong> Repeat both arms with production-size models, to see whether their errors are as consistent within a family and as different across families.</li>
+    <li><strong>A live census.</strong> Ask operators on a public test network to declare model and provider, and compute the coefficient from real stake.</li>
+    <li><strong>Committee size.</strong> Measure how the gap between one-model and mixed committees grows with five, seven and nine validators.</li>
+    <li><strong>Fallback in production nodes.</strong> Test how a GenVM node’s own fallback list behaves in an outage, and whether its receipts show the model that answered.</li>
+    <li><strong>Non-strict designs.</strong> Repeat the study with comparative and non-comparative judges, where shared bias may enter through the judging step instead of the answering step.</li>
+  </ul>
+
+  <h2 id="bibliography">References</h2>
+  <ol class="biblio">
+    <li>GenLayer Documentation. “Optimistic Democracy.” <a href="https://docs.genlayer.com/understand-genlayer-protocol/optimistic-democracy-how-genlayer-works">docs.genlayer.com</a></li>
+    <li>GenLayer Documentation. “The Equivalence Principle.” <a href="https://docs.genlayer.com/developers/intelligent-contracts/equivalence-principle">docs.genlayer.com</a></li>
+    <li>M. de Condorcet. <em>Essai sur l’application de l’analyse à la probabilité des décisions rendues à la pluralité des voix.</em> Paris, 1785.</li>
+    <li>J. C. Knight, N. G. Leveson. “An Experimental Evaluation of the Assumption of Independence in Multiversion Programming.” IEEE Transactions on Software Engineering SE-12 (1), 96–109, 1986.</li>
+    <li>B. Littlewood, D. R. Miller. “Conceptual Modeling of Coincident Failures in Multiversion Software.” IEEE Transactions on Software Engineering 15 (12), 1596–1614, 1989.</li>
+    <li>E. Kim, A. Garg, K. Peng, N. Garg. “Correlated Errors in Large Language Models.” ICML 2025. <a href="https://arxiv.org/abs/2506.07962">arXiv:2506.07962</a></li>
+    <li>GenLayer Documentation. “Limitations of the GenLayer Studio.” <a href="https://docs.genlayer.com/developers/intelligent-contracts/tools/genlayer-studio/limitations">docs.genlayer.com</a></li>
+    <li>Brilliant Nodes. Liar Leader: do GenLayer validators catch a wrong answer? <a href="https://github.com/brilliantnodes/liar-leader">github.com/brilliantnodes/liar-leader</a></li>
+    <li>B. S. Srinivasan, L. Lee. “Quantifying Decentralization.” 2017. <a href="https://news.earn.com/quantifying-decentralization-e39db233c28e">news.earn.com</a></li>
+    <li>X. Wang et al. “Self-Consistency Improves Chain of Thought Reasoning in Language Models.” ICLR 2023. <a href="https://arxiv.org/abs/2203.11171">arXiv:2203.11171</a></li>
+    <li>Brilliant Nodes. Ventriloquist: can a web page put words in a GenLayer validator’s mouth? <a href="https://www.brilliantnodes.com/research/ventriloquist/">brilliantnodes.com</a></li>
+    <li>Brilliant Nodes. Monoculture: code, design and receipts. <a href="https://github.com/brilliantnodes/monoculture">github.com/brilliantnodes/monoculture</a></li>
+  </ol>
+
+  <p class="built"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><use href="#facet-mark"/></svg>Built by Brilliant Nodes on GenLayer</p>
+</article>
+</main>
+
+<footer class="foot">
+  <nav class="social" aria-label="Brilliant Nodes elsewhere">
+    <a href="https://x.com/brilliantnodes"><svg width="22" height="22" aria-hidden="true"><use href="#i-at"/></svg><span>X<small>@brilliantnodes</small></span></a>
+    <a href="https://www.youtube.com/@Brilliantnodes"><svg width="22" height="22" aria-hidden="true"><use href="#i-play"/></svg><span>YouTube<small>@Brilliantnodes</small></span></a>
+    <button type="button" class="copy-handle" data-copy="brilliantnodes" aria-label="Discord: brilliantnodes. Copy the username"><svg width="22" height="22" aria-hidden="true"><use href="#i-chat"/></svg><span>Discord<small><b>brilliantnodes</b><i class="copy-state"> · copy</i></small></span></button>
+    <a href="https://github.com/brilliantnodes"><svg width="22" height="22" aria-hidden="true"><use href="#i-code"/></svg><span>GitHub<small>brilliantnodes</small></span></a>
+    <a href="/#inquiry"><svg width="22" height="22" aria-hidden="true"><use href="#i-mail"/></svg><span>Email<small>bn@brilliantnodes.com</small></span></a>
+  </nav>
+  <p>© 2026 Brilliant Nodes. <a href="/">Home</a> · <a href="/validators.html">Validators</a> · <a href="/genlayer.html">GenLayer work</a> · <a href="/faq.html">FAQ</a> · <a href="/security.html">Security</a> · <a href="https://github.com/brilliantnodes">GitHub</a>. The video is the only outside content on this page; it loads from YouTube.</p>
+</footer>
+
+<svg class="sprite" aria-hidden="true">
+  <defs><linearGradient id="mark-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5E7A"/><stop offset=".5" stop-color="#FFB547"/><stop offset="1" stop-color="#3DDCFF"/></linearGradient></defs>
+  <symbol id="i-at" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.4"/><path d="M15.4 8.6v4.6a2.4 2.4 0 0 0 4.8 0V12a8.2 8.2 0 1 0-3.2 6.5"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.3l6 3.7-6 3.7z" fill="currentColor"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 5.5h11a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3h-2A1.5 1.5 0 0 1 2 13V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M18 9h2.5A1.5 1.5 0 0 1 22 10.5v6a1.5 1.5 0 0 1-1.5 1.5H19v2.5L16 18h-4"/></g></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></g></symbol>
+  <symbol id="facet-mark" viewBox="0 0 32 32">
+    <path d="M9 6h14l7 8-14 14L2 14z" fill="none" stroke="url(#mark-g)" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M2 14h28M9 6l3 8 4-8 4 8 3-8M12 14l4 14 4-14" fill="none" stroke="url(#mark-g)" stroke-width="1.2" stroke-linejoin="round" opacity=".8"/>
+  </symbol>
+</svg>
+</body>
+</html>
