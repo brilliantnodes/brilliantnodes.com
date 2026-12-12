@@ -60,7 +60,7 @@
   <header class="art-head">
     <p class="kicker">Research · Medical trials</p>
     <h1>Did that medical trial really reach its main goal?</h1>
-    <p class="deck">Gen for Med: an open record of what 1,000 finished drug trials showed about their own main goal. Several validators, each with its own Artificial Intelligence Agent, read each trial; most must agree on one answer, and the answer must show the exact line it rests on. What it does, what we found, and where it still falls short.</p>
+    <p class="deck">Patients and doctors are told that a trial “worked”, but checking whether it really reached its main goal takes expert reading. Gen for Med gives a plain answer, with its proof, for 1,000 finished drug trials. Who it helps and how, what we found, and where it still falls short.</p>
     <p class="byline"><span>Brilliant Nodes</span><span><time datetime="2026-12-11">11 December 2026</time></span><span>About 15 minutes to read</span></p>
   </header>
 
@@ -70,7 +70,38 @@
 
   <p><strong>Research record, not medical advice.</strong> Gen for Med reports what trials said about their own main goal. It never says whether a treatment works for anyone. Talk to a doctor about any treatment.</p>
 
-  <p>Every year, thousands of new medicines are tested on patients. Each trial sets out its main goal (sometimes more than one) before it starts: for example, that patients on the new drug live longer, or that their cancer takes longer to grow back. When the trial ends, a simple question follows. Did it reach that goal? Today, almost no one can easily tell you.</p>
+  <h2 id="patients">The problem for patients and doctors</h2>
+  <p>Every year, thousands of new medicines are tested on patients. Each trial sets out its main goal before it starts (sometimes more than one): for example, that patients on the new drug live longer, or that their cancer takes longer to grow back. When the trial ends, the question that matters is simple. Did it reach that goal?</p>
+  <p>For a patient, and often for a busy doctor, that simple question is surprisingly hard to answer.</p>
+  <ul>
+    <li><strong>A patient</strong> hears on the news that a new drug “worked”, or is offered a place in a trial. The real result sits in long records written for specialists, full of statistics. Most people cannot check it, so they rely on headlines and press releases, which can make a missed goal sound “encouraging”.</li>
+    <li><strong>A doctor</strong> is told that a treatment had “positive results”. Checking whether the trial really reached its main goal means finding the trial’s record and its paper, and picking out the one main result among dozens of side results. Few doctors have that time between patients.</li>
+    <li><strong>Nobody keeps one open list,</strong> trial by trial, of which finished trials met their main goal, with the evidence beside each answer. So the same checking is done again and again by hand, or not at all.</li>
+  </ul>
+  <p>The result: hopes and decisions can rest on a trial that never proved what it promised.</p>
+
+  <h2 id="helps">How Gen for Med helps, in practice</h2>
+  <p>Gen for Med is a free, public record. You type a trial’s registry number (the code starting with “NCT” that appears in news reports, papers and trial leaflets), and in seconds you see:</p>
+  <ul>
+    <li><strong>A plain answer:</strong> the trial met its main goal, did not meet it, or its record does not settle it (“undecided”). It never guesses.</li>
+    <li><strong>The proof:</strong> the exact sentence or number from the trial’s own official record that the answer rests on, so anyone can check it.</li>
+    <li><strong>The bigger picture:</strong> how often similar trials met their goal, for example by type of cancer.</li>
+  </ul>
+  <p>In everyday life, it could look like this. These people are made up, but the situations are real.</p>
+  <ul>
+    <li><strong>Maria hears about a new drug on the news.</strong> If its trial is in the record, she sees in seconds whether it reached its goal, and the words that answer rests on.</li>
+    <li><strong>Doctor Okafor is told a treatment “worked”.</strong> Before her team meeting, she sees that the main goal was missed, and the exact words that say so.</li>
+    <li><strong>A family facing ALS</strong> can see what earlier ALS trials reported, and talk it through with the trial team before joining one.</li>
+  </ul>
+
+  <figure class="bleed">
+    <img src="img/gen-for-med-maria.jpg" width="1600" height="900" alt="Frame from our video, titled “Maria heard about a new drug on the news”. A woman on a sofa looks at her phone; the phone shows Gen for Med with a search for “Drug X-101 trial (fictional)”, the answer “Did it reach its main goal? Yes · Met”, and “The words it rests on (example)”: “The trial met its primary objective.” Subtitle: “reached its goal, and the words it rests on.”">
+    <figcaption>An illustration: Maria and the drug are fictional; the screen shows the kind of answer the record gives.</figcaption>
+  </figure>
+
+  <p>It tells you what a trial reported about its own main goal, not whether a treatment is right for you. Think of it as a better starting point for a conversation with your doctor, not a replacement for one.</p>
+
+  <h2 id="how-short">How it works, in short</h2>
   <p>We built Gen for Med to give a plain answer, with its proof, that anyone can look up. It is an Intelligent Contract: a program on GenLayer, a blockchain. A blockchain is run by many computers, called validators, that check each other’s work; on GenLayer, each validator can also read web pages and run its own Artificial Intelligence Agent. Each validator opens the trial’s own official records, reads them following a specialist’s written rulebook, and decides whether the trial met its main goal. It must copy the exact line it relied on, and code checks that the line is really there. The answer is saved only if most of the validators agree. We ran it on 1,000 finished trials.</p>
 
   <ul class="keynums bleed" aria-label="Key results">
@@ -80,7 +111,7 @@
     <li><strong>1</strong>known wrong answer in the record, kept public, and 3 more on weak ground; the newer version refuses the wrong one</li>
   </ul>
 
-  <h2 id="problem">The problem: the answer is buried</h2>
+  <h2 id="problem">Why the answer is buried</h2>
   <p>The answer to “did it reach its main goal?” usually exists. It is buried in hundreds of pages written for specialists: the trial’s entry in a public registry such as ClinicalTrials.gov, its results tables, and the paper in a medical journal. Many results are posted late or not at all; a 2020 study found that only about four in ten trials covered by the US reporting law had posted their results on time (3).</p>
   <p>Then the story gets retold. Press releases can call a miss “encouraging”. Researchers have measured this for years. A 2010 study of trial reports whose main result was not significant found “spin” in the conclusions of more than half of their summaries (1): wording that steers the reader toward a benefit the main result did not show. A 2012 study found spin in nearly half of the press releases it checked, and found that it carries into the news stories written from them (2).</p>
 
@@ -168,18 +199,7 @@
     <figcaption>KEYNOTE-040: the range reaches 1.01, past “no difference”, so the benefit was not proven. The version that wrote the record said met; the newer version refuses.</figcaption>
   </figure>
 
-  <h2 id="practice">What it means in real life</h2>
-  <p>These people are made up, but the situations are real.</p>
-  <ul>
-    <li><strong>Maria hears about a new drug on the news.</strong> If its trial is in the record, she sees in seconds whether it reached its goal, and the words that answer rests on.</li>
-    <li><strong>Doctor Okafor is told a treatment “worked”.</strong> Before her team meeting, she sees that the main goal was missed, and the exact words that say so.</li>
-    <li><strong>A family facing ALS</strong> can see what earlier ALS trials reported, and talk it through with the trial team before joining one.</li>
-  </ul>
 
-  <figure class="bleed">
-    <img src="img/gen-for-med-maria.jpg" width="1600" height="900" alt="Frame from our video, titled “Maria heard about a new drug on the news”. A woman on a sofa looks at her phone; the phone shows Gen for Med with a search for “Drug X-101 trial (fictional)”, the answer “Did it reach its main goal? Yes · Met”, and “The words it rests on (example)”: “The trial met its primary objective.” Subtitle: “reached its goal, and the words it rests on.”">
-    <figcaption>An illustration: Maria and the drug are fictional; the screen shows the kind of answer the record gives.</figcaption>
-  </figure>
 
   <h2 id="limits">What it does not do</h2>
   <ul>
