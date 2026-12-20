@@ -549,3 +549,82 @@ html:not(.js) .inq-open button{display:none}
 @media (max-width:600px){.article{font-size:17px}.article h3{font-size:19px}.article>.scores{font-size:15px}.scores th,.scores td{padding:10px 6px}.fine{padding:16px 18px}}
 @media (forced-colors:active){.keynums strong{color:CanvasText;background:none}}
 .samsung .keynums strong{color:#FFE1BE;background:none;-webkit-background-clip:border-box;background-clip:border-box}
+
+/* v15: "How we prepare a launch" as a pinned scroll story (story.js). Without JS or with reduced motion the plain timeline shows. */
+.story-on .story-src{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.story-track{position:relative;height:calc(var(--n,6) * 72vh + 100vh);margin:18px calc(50% - 50vw) 0;}
+.story-stage{position:sticky;top:0;z-index:2;height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr) auto;align-items:center;gap:0 2vw;padding:clamp(60px,8vh,96px) max(5vw,20px) 22px;max-width:calc(var(--max) + 10vw);margin:0 auto;
+  background:radial-gradient(60% 55% at 70% 50%,rgba(156,123,255,.16),transparent 70%),var(--bg)}
+.story-copy{position:relative;height:min(360px,60vh);align-self:center}
+.story-ch{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(34px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.story-ch.past{transform:translateY(-34px)}
+.story-ch.on{opacity:1;transform:none;pointer-events:auto}
+.story-num{margin:0 0 10px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+.story-when{margin:0 0 14px;font-size:clamp(34px,4.6vw,64px);line-height:1.02;font-weight:800;letter-spacing:-.02em;
+  color:transparent;background:linear-gradient(100deg,var(--ink) 30%,var(--amber) 70%,var(--coral));-webkit-background-clip:text;background-clip:text}
+.story-text{margin:0;font-size:clamp(17px,1.5vw,21px);line-height:1.55;color:var(--mute);max-width:26em}
+.story-art{position:relative;height:100%;min-height:300px}
+.story-cv{position:absolute;inset:0;display:block}
+.story-bar{grid-column:1 / -1;display:flex;align-items:center;gap:8px;padding-top:12px}
+.story-seg{flex:1;height:30px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
+.story-seg i{display:block;width:100%;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--coral),var(--amber)) 0 0/calc(var(--f,0) * 100%) 100% no-repeat,var(--line)}
+.story-pause{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--raise);color:var(--ink);display:grid;place-items:center;cursor:pointer;margin-left:6px}
+.story-pause svg{fill:currentColor}
+.story-pause.is-paused svg rect:last-child{display:none}
+.story-pause.is-paused svg rect:first-child{width:0;height:0}
+.story-pause.is-paused::after{content:"";border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px;position:absolute}
+.story-pause{position:relative}
+@media (max-width:760px){
+  .story-track{height:calc(var(--n,6) * 80vh + 100vh)}
+  .story-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.1fr) minmax(0,.9fr) auto;padding-top:56px;gap:0}
+  .story-art{grid-row:1;min-height:0}
+  .story-copy{grid-row:2;height:100%}
+  .story-ch{justify-content:flex-start}
+  .story-when{font-size:clamp(30px,9vw,42px);margin-bottom:10px}
+  .story-text{font-size:16px}
+}
+.samsung .story-when{color:var(--amber);background:none;-webkit-background-clip:border-box;background-clip:border-box}
+@media (forced-colors:active){.story-when{color:CanvasText;background:none}}
+@media print{.story-track{display:none}.story-on .story-src{position:static;width:auto;height:auto;clip-path:none}}
+
+/* v16: the hero's opening film (film.js). Plays once behind the title, then fades into the live 3D gem. Hidden without JS. */
+.hero-film{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
+.hero-film.film-box{inset:auto;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+.film-on .hero-film{display:block;animation:film-in 1.2s ease backwards}
+.film-on::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(42,33,51,.82) 0%,rgba(42,33,51,.35) 45%,rgba(42,33,51,0) 70%),linear-gradient(rgba(42,33,51,0) 55%,var(--bg))}
+.film-on .gem,.film-on .aurora{opacity:0;transition:opacity .9s ease-out}
+.film-done .hero-film,.film-done::after{opacity:0;transition:opacity 2.6s cubic-bezier(.6,0,.9,.6)}
+.film-done .gem,.film-done .aurora{opacity:1}
+@keyframes film-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hero-film{display:none!important}}
+
+/* v17: film clips behind story chapters (story.js, data-film). The drawn scene hides while a chapter has a clip. */
+.story-stage.has-film{overflow:hidden}
+.story-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 50%;z-index:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.story-film.on{opacity:1}
+.story-stage.has-film::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s ease;
+  background:linear-gradient(90deg,rgba(42,33,51,.92) 0%,rgba(42,33,51,.55) 38%,rgba(42,33,51,0) 62%),linear-gradient(rgba(42,33,51,.35),rgba(42,33,51,0) 20%,rgba(42,33,51,0) 75%,rgba(42,33,51,.85))}
+.story-stage.film-chapter::before{opacity:1}
+.story-stage.has-film>.story-copy,.story-stage.has-film>.story-art,.story-stage.has-film>.story-bar{position:relative;z-index:2}
+.story-art{transition:opacity .6s ease}
+.story-stage.film-chapter .story-art{opacity:0}
+@media (max-width:760px){
+  .story-film{object-position:70% 40%}
+  .story-stage.has-film::before{background:linear-gradient(rgba(42,33,51,0) 30%,rgba(42,33,51,.75) 55%,rgba(42,33,51,.95) 75%)}
+}
+/* v17b: soft film edges so the clip melts into the page */
+.story-film{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(transparent 0,#000 10%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(transparent 0,#000 10%,#000 90%,transparent 100%);mask-composite:intersect}
+@media (max-width:760px){.story-film{-webkit-mask-image:linear-gradient(transparent 0,#000 8%,#000 85%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 8%,#000 85%,transparent 100%)}}
+/* v17c: keep the film inside the page column (.flow clips wider content), so its soft edges show in full */
+.story-film{left:50%;right:auto;width:min(100%,var(--max));transform:translateX(-50%)}
+.story-stage.has-film{background:var(--bg)}
+/* v17d: stronger shade behind the story text over bright clips */
+.story-stage.has-film::before{background:linear-gradient(90deg,rgba(42,33,51,.96) 0%,rgba(42,33,51,.82) 30%,rgba(42,33,51,.42) 48%,rgba(42,33,51,0) 66%),linear-gradient(rgba(42,33,51,.35),rgba(42,33,51,0) 20%,rgba(42,33,51,0) 75%,rgba(42,33,51,.85))}
+@media (max-width:760px){.story-stage.has-film::before{background:linear-gradient(rgba(42,33,51,0) 28%,rgba(42,33,51,.8) 52%,rgba(42,33,51,.96) 70%)}}
+/* v17e: the rehearsal clip has a bright node behind the heading on wide screens, so it sits further right */
+@media (min-width:761px){.story-film[data-src*="launch-rehearsal"]{transform:translateX(calc(-50% + 14%))}}
+/* v17f: mirror the rehearsal clip instead of shifting it (keeps the soft edges inside the column) */
+@media (min-width:761px){.story-film[data-src*="launch-rehearsal"]{transform:translateX(-50%) scaleX(-1)}}
+/* v17g: the rehearsal clip is now shifted in the file itself; undo the v17e/v17f transforms */
+@media (min-width:761px){.story-film[data-src*="launch-rehearsal"]{transform:translateX(-50%)}}

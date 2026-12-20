@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com https://formsubmit.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src https://raw.githubusercontent.com https://formsubmit.co; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Brilliant Nodes: node, validator and launch-day infrastructure</title>
 <meta name="description" content="Node, validator and launch-day infrastructure for new networks: seed nodes, validators, rented fleets in more than 20 countries, and apps on GenLayer.">
@@ -30,6 +30,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Brilliant Nodes", "url": "https://www.brilliantnodes.com/", "publisher": {"@id": "https://www.brilliantnodes.com/#org"}}</script>
 <script src="/site.js" defer></script>
 <script src="/motion.js" defer></script>
+<script src="/story.js" defer></script>
+<script src="/film.js" defer></script>
 <script src="/globe.js" defer></script>
 <script src="/demos.js" defer></script>
 <script src="/status.js" defer></script>
@@ -56,6 +58,7 @@
 <main id="main">
 <div class="hero-wrap">
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <video class="hero-film" data-src="/film/hero.mp4" data-webm="/film/hero.webm" poster="/film/hero-poster.jpg" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
   <section class="hero" aria-labelledby="name">
     <div class="hero-title" id="hero-title">
       <h1 id="name">Brilliant Nodes</h1>
@@ -103,12 +106,12 @@
     <p class="wide">We run our own servers on six continents. That spread gives a network the geographic diversity it needs, and keeps it stable if one region has trouble.</p>
     <figure class="netmap" id="netfig">
       <div class="map-stage">
-        <canvas id="globe" tabindex="0" role="img" aria-label="Globe. Our seed and hub servers in Europe, North America and Asia; our servers in Chicago, São Paulo, Frankfurt, Prague, Johannesburg, Singapore and Melbourne; and countries where we have rented machines. Drag sideways or use the arrow keys to turn it."></canvas>
-        <canvas id="netmap" role="img" aria-label="World map. Our seed and hub servers in Europe, North America and Asia; our servers in Chicago, São Paulo, Frankfurt, Prague, Johannesburg, Singapore and Melbourne; and countries where we have rented machines."></canvas>
+        <canvas id="globe" tabindex="0" role="img" aria-label="Globe. Our seed and hub servers in Europe, North America, Asia, Africa and Oceania; our servers in Chicago, São Paulo, Frankfurt, Prague, Johannesburg, Singapore, Tokyo and Auckland; and countries where we have rented machines. Drag sideways or use the arrow keys to turn it."></canvas>
+        <canvas id="netmap" role="img" aria-label="World map. Our seed and hub servers in Europe, North America, Asia, Africa and Oceania; our servers in Chicago, São Paulo, Frankfurt, Prague, Johannesburg, Singapore, Tokyo and Auckland; and countries where we have rented machines."></canvas>
       </div>
       <figcaption>
-        <span class="key key-seed">Seed and hub servers: Europe, North America, Asia</span>
-        <span class="key key-live">Our servers: Chicago, São Paulo, Frankfurt, Prague, Johannesburg, Singapore, Melbourne</span>
+        <span class="key key-seed">Seed and hub servers: Europe, North America, Asia, Africa, Oceania</span>
+        <span class="key key-live">Our servers: Chicago, São Paulo, Frankfurt, Prague, Johannesburg, Singapore, Tokyo, Auckland</span>
         <span class="map-hint">Drag the globe sideways to turn it.</span>
         <span class="map-ctrls">
           <button class="mini-pause" type="button" id="map-view" aria-pressed="false">Show flat map</button>
@@ -118,7 +121,7 @@
     </figure>
     <dl class="tiles">
       <div class="tile tilt"><dt>Launch-day capacity</dt><dd>We bring rented machines online within hours of a launch, across several providers. We have run more than 100 at once, in more than 20 countries on four continents.</dd></div>
-      <div class="tile tilt"><dt>Seed and hub nodes</dt><dd>Permanent seed and hub servers in Europe, North America and Asia, plus our own stratum hubs. Our machines and outside users sync from them, and spreading them across continents keeps a network reachable and stable if one region has trouble.</dd></div>
+      <div class="tile tilt"><dt>Seed and hub nodes</dt><dd>Permanent seed and hub servers in Europe, North America, Asia, Africa and Oceania, plus our own stratum hubs. Our machines and outside users sync from them, and spreading them across continents keeps a network reachable and stable if one region has trouble.</dd></div>
       <div class="tile tilt"><dt>Validator operations</dt><dd>We take part in the validator programmes of GenLayer, Flop Network and gno.land, with separate owner and operator keys, full monitoring and servers spread across continents.</dd></div>
       <div class="tile tilt"><dt>Mining optimisation</dt><dd>Every machine is calibrated. We compare its reported output with what it really delivers, and tune or replace what falls short.</dd></div>
       <div class="tile tilt"><dt>Apps on chain</dt><dd>We build and run decentralised apps on GenLayer, each with public code, a live demo and a written explanation.</dd></div>
@@ -132,19 +135,31 @@
   <section class="band rise" id="launch" aria-labelledby="launch-h" data-mark>
     <h2 id="launch-h">How we prepare a launch</h2>
     <p class="wide">The first hours of a new network matter most, so we prepare in fixed steps and check every one.</p>
-    <ol class="timeline">
-      <li><b>The day before</b><p>A full dress rehearsal: every step run end to end on test machines.</p></li>
-      <li><b>3 hours before</b><p>Our hub and seed nodes are up in three regions, so no machine has to wait for a chain download.</p></li>
-      <li><b>2 hours before</b><p>Machines rented across several providers, with spares. Every one is set up, checked and ready 30 minutes before the start.</p></li>
-      <li><b>The last 3 hours</b><p>We check the project’s releases every five minutes and apply any change at once.</p></li>
-      <li><b>Launch</b><p>Our machines start working from the first second.</p></li>
-      <li><b>10 minutes after</b><p>The first check that rewards reach the wallets they should. Then the same check every hour.</p></li>
+    <ol class="timeline" data-story="launch" data-tags="Rehearsal|Seed and hub nodes|The fleet|Release watch|Launch|Reward check">
+      <li data-film="/film/launch-rehearsal"><b>The day before</b><p>A full dress rehearsal: every step run end to end on test machines.</p></li>
+      <li data-film="/film/launch-hubs"><b>3 hours before</b><p>Our hub and seed nodes are up in five regions, so no machine has to wait for a chain download.</p></li>
+      <li data-film="/film/launch-fleet"><b>2 hours before</b><p>Machines rented across several providers, with spares. Every one is set up, checked and ready 30 minutes before the start.</p></li>
+      <li data-film="/film/launch-release"><b>The last 3 hours</b><p>We check the project’s releases every five minutes and apply any change at once.</p></li>
+      <li data-film="/film/launch-launch"><b>Launch</b><p>Our machines start working from the first second.</p></li>
+      <li data-film="/film/launch-rewards"><b>10 minutes after</b><p>The first check that rewards reach the wallets they should. Then the same check every hour.</p></li>
     </ol>
   </section>
 
   <section class="band rise" id="ai" aria-labelledby="ai-h" data-mark>
     <h2 id="ai-h">AI</h2>
     <p class="wide">AI has been part of our work from the start: our team’s background includes doctoral research on artificial neural networks. Today we build apps whose outcomes are decided by AI validators on GenLayer, and we prepare GPU capacity for AI-inference networks such as Flop.</p>
+  </section>
+  <section class="band rise" id="agents" aria-labelledby="agents-h" data-mark>
+    <h2 id="agents-h">AI agents run our network</h2>
+    <p class="wide">A team of AI agents looks after every node, validator and reward, day and night. Each agent has one role: some watch, some fix known problems, some build fixes, patches and improvements, and a separate agent reviews every change before it goes live. When agents disagree or cannot find the right solution, an oracle decides the next move. Changes that matter wait for our approval.</p>
+    <ol class="timeline" data-story="agents" data-tags="Watcher|Doctor|Engineer|Reviewer|Oracle|Improver">
+      <li data-film="/film/agent-watcher"><b>Watching, around the clock</b><p>Watcher agents check every machine, node and validator day and night, and raise an alert only when something is definitely wrong.</p></li>
+      <li data-film="/film/agent-doctor"><b>Fixing known problems at once</b><p>A doctor agent handles known faults by itself, such as restarting a stuck process, within fixed limits. A problem that keeps coming back goes to the team.</p></li>
+      <li data-film="/film/agent-engineer"><b>Building fixes and patches</b><p>Engineer agents find the cause of a new problem, then build and test the fix, the patch or the improvement.</p></li>
+      <li data-film="/film/agent-reviewer"><b>Independent review</b><p>Before anything new goes live, a separate agent that did not build it reviews it. Changes that matter also need our approval.</p></li>
+      <li data-film="/film/agent-oracle"><b>The oracle</b><p>When agents disagree, or cannot find the right solution, the question goes to the oracle: a stronger AI model that draws on our knowledge of runbooks, past fixes and rules, and validates the next move.</p></li>
+      <li data-film="/film/agent-improver"><b>Measuring every change</b><p>Every change is measured before and after. We keep what makes the network faster, steadier or cheaper to run, and roll back what does not.</p></li>
+    </ol>
   </section>
 
   <section class="band rise" id="genlayer" aria-labelledby="gl-h" data-mark>
