@@ -273,6 +273,78 @@
   }
 
   /* ---------- one story ---------- */
+  /* ---------- optional sound (off until the visitor presses "Sound on"; browsers never allow sound before a click) ----------
+     Files: /audio/bed.mp3 (music loop), /audio/<chapter>-fx.mp3 (effect) and /audio/<chapter>-vo.mp3 (narration),
+     where <chapter> is the chapter's film name (launch-rehearsal, agent-watcher, ...). One switch serves both stories. */
+  const Sound = (() => {
+    let on = false, ac = null, bed = null, bedGain = null, playing = null, timer = 0;
+    const buttons = [], shown = new Set(), lines = new Map();
+    const A = src => { const a = new Audio(); a.preload = 'auto'; a.src = src; return a; };
+    function setBed(level, secs) {
+      if (!bedGain) return;
+      const g = bedGain.gain, t = ac.currentTime;
+      g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(level, t + secs);
+    }
+    function startBed() {
+      if (!bed) {
+        bed = A('/audio/bed.mp3'); bed.loop = true;
+        try {
+          ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+          const src = ac.createMediaElementSource(bed); bedGain = ac.createGain(); bedGain.gain.value = 0;
+          src.connect(bedGain).connect(ac.destination);
+        } catch (e) { bedGain = null; bed.volume = 0.25; }
+      }
+      if (ac && ac.state === 'suspended') ac.resume();
+      const pr = bed.play(); if (pr && pr.catch) pr.catch(() => {});
+      setBed(0.28, 1.5);
+    }
+    function stopLine() {
+      clearTimeout(timer);
+      if (playing) { playing.fx.pause(); playing.vo.pause(); playing = null; }
+      setBed(on && shown.size ? 0.28 : 0, 0.8);
+    }
+    function line(key) {   // effect now, narration a moment later; the music dips under the voice
+      stopLine();
+      if (!on || !key) return;
+      let l = lines.get(key);
+      if (!l) { l = { fx: A('/audio/' + key + '-fx.mp3'), vo: A('/audio/' + key + '-vo.mp3') }; l.fx.volume = 0.55; lines.set(key, l); }
+      l.fx.currentTime = 0; l.vo.currentTime = 0; playing = l;
+      const p1 = l.fx.play(); if (p1 && p1.catch) p1.catch(() => {});
+      timer = setTimeout(() => {
+        if (playing !== l) return;
+        setBed(0.1, 0.4);
+        const p2 = l.vo.play(); if (p2 && p2.catch) p2.catch(() => {});
+        l.vo.onended = () => { if (playing === l) setBed(0.28, 1.2); };
+      }, 450);
+    }
+    const stories = new Map();   // story id -> { key: current chapter, visible }
+    function refresh() {
+      buttons.forEach(b => { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('is-on', on); b.querySelector('span').textContent = on ? 'Sound off' : 'Sound on'; });
+    }
+    return {
+      button() {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'story-sound';
+        b.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path class="w1" d="M11 5.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M12.8 3.6a6 6 0 0 1 0 8.8"/></svg><span>Sound on</span>';
+        b.addEventListener('click', () => {
+          on = !on; refresh();
+          if (on) { startBed(); stories.forEach(s => { if (s.visible) line(s.key); }); }
+          else { stopLine(); setBed(0, 0.6); setTimeout(() => { if (!on && bed) bed.pause(); }, 700); }
+        });
+        buttons.push(b); return b;
+      },
+      chapter(id, key, visible) {
+        const s = stories.get(id) || {}; const changed = s.key !== key;
+        s.key = key; s.visible = visible; stories.set(id, s);
+        if (visible) shown.add(id); else shown.delete(id);
+        if (!on) return;
+        if (!shown.size) { stopLine(); setBed(0, 1.2); setTimeout(() => { if (!shown.size && bed) bed.pause(); }, 1400); return; }
+        if (bed && bed.paused) startBed();
+        if (visible && changed) { clearTimeout(timer); const k = key; timer = setTimeout(() => line(k), 350); }   // wait a moment so fast scrolling does not stack sounds
+        else if (!visible && playing && changed === false) stopLine();
+      }
+    };
+  })();
+
   function build(list) {
     const sec = list.closest('section') || list.parentElement;
     const scene = list.dataset.story === 'agents' ? agentsScene() : launchScene();
@@ -301,14 +373,17 @@
     const pause = el('button', 'story-pause'); pause.type = 'button';
     pause.setAttribute('aria-pressed', 'false'); pause.setAttribute('aria-label', 'Pause the animation');
     pause.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.4" height="11" rx="1"/><rect x="8.6" y="1.5" width="3.4" height="11" rx="1"/></svg>';
-    bar.appendChild(pause);
+    const soundBtn = Sound.button();
+    bar.append(soundBtn, pause);
     // chapters with a film clip (data-film="/film/name", served as name.webm and name.mp4) play it behind the stage
     const vtype = (() => { const t = document.createElement('video'); return t.canPlayType('video/webm; codecs="vp9"') ? 'webm' : t.canPlayType('video/mp4; codecs="avc1.640028"') ? 'mp4' : ''; })();
+    const SID = list.dataset.story || String(Math.random());
+    const keys = items.map(li => (li.dataset.film || '').split('/').pop());
     const films = items.map(li => {
       const base = li.dataset.film; if (!base || !vtype) return null;
       const v = el('video', 'story-film'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
       v.setAttribute('aria-hidden', 'true'); v.setAttribute('tabindex', '-1'); v.disablePictureInPicture = true;
-      v.dataset.src = base + '.' + vtype; return v;
+      v.dataset.src = base + (window.matchMedia('(max-width: 760px)').matches ? '-m' : '') + '.' + vtype; return v;   // phones get the lighter 640x360 copy
     });
     films.forEach(v => { if (v) stage.appendChild(v); });
     if (films.some(Boolean)) stage.classList.add('has-film');
@@ -336,7 +411,7 @@
       local = Math.min(1, f - i);
       if (i !== cur) {
         chapters.forEach((c, j) => { c.classList.toggle('on', j === i); c.classList.toggle('past', j < i); c.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
-        cur = i; showFilm();
+        cur = i; showFilm(); Sound.chapter(SID, keys[cur], visible);
       }
       segs.forEach((s, j) => s.style.setProperty('--f', j < cur ? 1 : j > cur ? 0 : local.toFixed(3)));
     }
@@ -374,7 +449,7 @@
     size();
     window.addEventListener('scroll', measure, { passive: true });
     window.addEventListener('resize', () => { size(); measure(); });
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) { measure(); kick(); } showFilm(); }, { rootMargin: '100px' }).observe(track);
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) { measure(); kick(); } showFilm(); if (cur >= 0) Sound.chapter(SID, keys[cur], visible); }, { rootMargin: '100px' }).observe(track);
     // Safari can report wrong positions while the page is still settling, so clips wait until shortly after load
     const settle = () => setTimeout(() => { settled = true; showFilm(); }, 700);
     if (document.readyState === 'complete') settle(); else window.addEventListener('load', settle, { once: true });
