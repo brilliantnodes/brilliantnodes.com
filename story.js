@@ -321,7 +321,7 @@
 
     const ctx = cv.getContext('2d');
     let W = 0, H = 0, D = 1, cur = -1, local = 0;
-    let paused = false, visible = false, near = false, settled = false, raf = 0, last = now(), clock = 0;
+    let paused = false, visible = false, near = false, settled = false, lastCheck = 0, raf = 0, last = now(), clock = 0;
     function size() {
       D = Math.min(2, window.devicePixelRatio || 1);
       W = Math.max(10, art.clientWidth); H = Math.max(10, art.clientHeight);
@@ -345,7 +345,7 @@
       const close = near && settled && r.bottom > -900 && r.top < window.innerHeight + 900;   // measured now, not only the observer's flag
       films.forEach((v, j) => {
         if (!v) return;
-        if (close && cur >= 0 && Math.abs(j - cur) <= 1 && !v.src) v.src = v.dataset.src;   // load only near the screen: the current and next clips
+        if (close && cur >= 0 && Math.abs(j - cur) <= 1 && !v.src) { v.preload = 'auto'; v.src = v.dataset.src; }   // preload auto: the next clip downloads ahead   // load only near the screen: the current and next clips
         const on = j === cur;
         v.classList.toggle('on', on);
         if (on && visible && !paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } else v.pause();
@@ -365,6 +365,8 @@
       const t = now(); if (!paused) clock += Math.min(0.05, t - last); last = t;
       if (Math.abs(art.clientWidth - W) > 1 || Math.abs(art.clientHeight - H) > 1) size();
       draw();
+      const fv = films[cur];   // self-check about twice a second: the current clip is loaded and playing
+      if (fv && visible && !paused && settled && (t - lastCheck) > 0.5) { lastCheck = t; if (!fv.src || fv.paused) showFilm(); }
       if (visible && !paused && !document.hidden) raf = requestAnimationFrame(frame);
     }
     function kick() { if (!raf && visible) { last = now(); raf = requestAnimationFrame(frame); } }
