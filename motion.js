@@ -10,13 +10,15 @@
     const bits = Uint8Array.from(atob(LAND), ch => ch.charCodeAt(0));
     const land = (r, c) => (bits[(r * COLS + c) >> 3] >> ((r * COLS + c) & 7)) & 1;
     // the brand colours, fixed here: reading CSS variables while the page loads can return nothing in Safari
-    const PAL = { coral: '#FF5E7A', amber: '#FFB547', lime: '#C6F36B', cyan: '#3DDCFF', violet: '#9C7BFF' };
+    const PAL = { coral: '#FF5E7A', amber: '#FFB547', lime: '#C6F36B', cyan: '#3DDCFF', violet: '#9C7BFF', rose: '#FF7BD5' };
     const col = n => PAL[n] || '#F7F2EC';
     const rgb = hex => { const h = hex.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
     const seeds = [
       { lat: 52.5, lon: 4.5, c: rgb(col('coral')) },
       { lat: 39, lon: -96, c: rgb(col('amber')) },
-      { lat: 35.5, lon: 137, c: rgb(col('cyan')) }
+      { lat: 35.5, lon: 137, c: rgb(col('cyan')) },
+      { lat: -26, lon: 28, c: rgb(col('lime')) },
+      { lat: -36.85, lon: 174.76, c: rgb(col('rose')) }
     ];
     const fleet = [[34, -117], [33, -84], [41, -74], [45, -74], [50, -97], [59, 18],
       [31, 121], [23, 113], [30, 104], [21, 106], [11, 107]];
@@ -28,7 +30,8 @@
       { n: 'Prague', lat: 50.1, lon: 14.4, live: true, a: 'left', dx: 8, dy: -5 },
       { n: 'Johannesburg', lat: -26.2, lon: 28.0, live: true, a: 'left', dx: 9, dy: 4 },
       { n: 'Singapore', lat: 1.35, lon: 103.8, live: true, a: 'right', dx: -9, dy: 4 },
-      { n: 'Melbourne', lat: -37.8, lon: 145.0, live: true, a: 'center', dx: 0, dy: 19 }
+      { n: 'Tokyo', lat: 35.68, lon: 139.69, live: true, a: 'left', dx: 9, dy: 4 },
+      { n: 'Auckland', lat: -36.85, lon: 174.76, live: true, a: 'right', dx: -9, dy: 4 }
     ];
     const face = getComputedStyle(document.body).fontFamily;
     const lime = rgb(col('lime')), violet = rgb(col('violet'));
@@ -75,6 +78,8 @@
       links.push({ k: arc(S[0], S[1], 0.28), c: seeds[0].c, sp: 0.11, n: 3 });
       links.push({ k: arc(S[0], S[2], 0.26), c: seeds[2].c, sp: 0.09, n: 3 });
       links.push({ k: arc(S[1], S[2], 0.22), c: seeds[1].c, sp: 0.06, n: 2 });
+      links.push({ k: arc(S[0], S[3], 0.24), c: seeds[3].c, sp: 0.08, n: 2 });
+      links.push({ k: arc(S[2], S[4], 0.24), c: seeds[4].c, sp: 0.08, n: 2 });
       fleet.forEach((f, j) => { const [i] = near(f[0], f[1]); links.push({ k: arc(S[i], f, 0.35), c: seeds[i].c, sp: 0.22 + (j % 4) * 0.04, n: 1, f }); });
       sites.forEach((q, j) => {
         const [i] = near(q.lat, q.lon), p = [q.lat, q.lon];

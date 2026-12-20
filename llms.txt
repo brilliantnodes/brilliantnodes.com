@@ -4,7 +4,7 @@
 
 ## What we do
 - Launch-day capacity: rented machines brought online within hours of a network launch, across several providers.
-- Seed and hub nodes: permanent servers in Europe, North America and Asia that our machines and outside users sync from.
+- Seed and hub nodes: permanent servers in Europe, North America, Asia, Africa and Oceania that our machines and outside users sync from.
 - Validator operations: we take part in the validator programmes of GenLayer, Flop Network and gno.land, with separate owner and operator keys and full monitoring.
 - Development: apps and contract building blocks on GenLayer, each with public code, a live demo and a written article. All demos use fictional companies and test tokens only.
 
