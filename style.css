@@ -671,3 +671,8 @@ html:not(.js) .inq-open button{display:none}
 @media (min-width:761px){.award-badge{font-size:15px;padding:10px 18px 10px 13px}}
 @media (max-width:760px){.award-badge{margin-top:22px}.nav-award{display:none}}
 @media (max-width:760px){.top nav a.nav-award{display:none}}
+/* v20: no 3D entrance on the tall film stories. Tilting them made their box enormous, so at some window sizes they never appeared */
+.js:not(.still) .rise.story-on{opacity:1;transform:none;transition:none}
+/* v20b: sections fade and slide in without the 3D tilt, which stretched long sections far past the end of the page */
+.js:not(.still) .rise{transform:translateY(48px)}
+.js:not(.still) .rise.in{transform:none}
