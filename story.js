@@ -277,8 +277,9 @@
      Files: /audio/bed.mp3 (music loop), /audio/<chapter>-fx.mp3 (effect) and /audio/<chapter>-vo.mp3 (narration),
      where <chapter> is the chapter's film name (launch-rehearsal, agent-watcher, ...). One switch serves both stories. */
   const Sound = (() => {
-    let on = false, ac = null, bed = null, bedGain = null, playing = null, timer = 0;
-    const buttons = [], shown = new Set(), lines = new Map();
+    let on = false, ac = null, bed = null, bedGain = null, timer = 0;
+    let fx = null, vo = null, token = 0, speaking = false;   // one player each, started by the visitor's click: Safari refuses new players later
+    const buttons = [], shown = new Set();
     const A = src => { const a = new Audio(); a.preload = 'auto'; a.src = src; return a; };
     function setBed(level, secs) {
       if (!bedGain) return;
@@ -299,35 +300,38 @@
       setBed(0.28, 1.5);
     }
     function stopLine() {
-      clearTimeout(timer);
-      if (playing) { playing.fx.pause(); playing.vo.pause(); playing = null; }
+      clearTimeout(timer); token++; speaking = false;
+      if (fx) { fx.pause(); vo.pause(); }
       setBed(on && shown.size ? 0.28 : 0, 0.8);
     }
-    function line(key) {   // effect now, narration a moment later; the music dips under the voice
+    function line(key, fromClick) {   // effect now, narration a moment later; the music dips under the voice
       stopLine();
       if (!on || !key) return;
-      let l = lines.get(key);
-      if (!l) { l = { fx: A('/audio/' + key + '-fx.mp3'), vo: A('/audio/' + key + '-vo.mp3') }; l.fx.volume = 0.55; lines.set(key, l); }
-      l.fx.currentTime = 0; l.vo.currentTime = 0; playing = l;
-      const p1 = l.fx.play(); if (p1 && p1.catch) p1.catch(() => {});
-      timer = setTimeout(() => {
-        if (playing !== l) return;
+      if (!fx) { fx = new Audio(); vo = new Audio(); fx.preload = vo.preload = 'auto'; fx.volume = 0.55; }
+      const me = token;
+      const done = () => { if (me === token && speaking) { speaking = false; setBed(on && shown.size ? 0.28 : 0, 1.2); } };
+      fx.src = '/audio/' + key + '-fx.mp3'; vo.src = '/audio/' + key + '-vo.mp3';
+      speaking = true; vo.onended = done; vo.onerror = done;
+      const p1 = fx.play(); if (p1 && p1.catch) p1.catch(() => {});
+      const speak = () => {
+        if (me !== token) return;
         setBed(0.1, 0.4);
-        const p2 = l.vo.play(); if (p2 && p2.catch) p2.catch(() => {});
-        l.vo.onended = () => { if (playing === l) setBed(0.28, 1.2); };
-      }, 450);
+        const p2 = vo.play(); if (p2 && p2.catch) p2.catch(done);
+      };
+      if (fromClick) speak(); else timer = setTimeout(speak, 450);   // the first line must start inside the click itself
     }
     const stories = new Map();   // story id -> { key: current chapter, visible }
     function refresh() {
       buttons.forEach(b => { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('is-on', on); b.querySelector('span').textContent = on ? 'Sound off' : 'Sound on'; });
     }
     return {
+      busy() { return speaking; },
       button() {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'story-sound';
         b.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path class="w1" d="M11 5.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M12.8 3.6a6 6 0 0 1 0 8.8"/></svg><span>Sound on</span>';
         b.addEventListener('click', () => {
           on = !on; refresh();
-          if (on) { startBed(); stories.forEach(s => { if (s.visible) line(s.key); }); }
+          if (on) { startBed(); stories.forEach(s => { if (s.visible) line(s.key, true); }); }
           else { stopLine(); setBed(0, 0.6); setTimeout(() => { if (!on && bed) bed.pause(); }, 700); }
         });
         buttons.push(b); return b;
@@ -340,7 +344,7 @@
         if (!shown.size) { stopLine(); setBed(0, 1.2); setTimeout(() => { if (!shown.size && bed) bed.pause(); }, 1400); return; }
         if (bed && bed.paused) startBed();
         if (visible && changed) { clearTimeout(timer); const k = key; timer = setTimeout(() => line(k), 350); }   // wait a moment so fast scrolling does not stack sounds
-        else if (!visible && playing && changed === false) stopLine();
+        
       }
     };
   })();
@@ -396,7 +400,7 @@
 
     const ctx = cv.getContext('2d');
     let W = 0, H = 0, D = 1, cur = -1, local = 0;
-    let paused = false, visible = false, near = false, settled = false, lastCheck = 0, raf = 0, last = now(), clock = 0;
+    let paused = false, visible = false, near = false, settled = false, lastCheck = 0, dwell = 0, lastUser = 0, autoUntil = 0, lastBusy = 0, raf = 0, last = now(), clock = 0;
     function size() {
       D = Math.min(2, window.devicePixelRatio || 1);
       W = Math.max(10, art.clientWidth); H = Math.max(10, art.clientHeight);
@@ -404,6 +408,7 @@
       cv.style.width = W + 'px'; cv.style.height = H + 'px';
     }
     function measure() {
+      if (now() > autoUntil) { dwell = 0; lastUser = now(); }   // a scroll by the visitor restarts the countdown
       const r = track.getBoundingClientRect();
       const span = Math.max(1, track.offsetHeight - window.innerHeight);
       const prog = Math.min(1, Math.max(0, -r.top / span));
@@ -413,7 +418,11 @@
         chapters.forEach((c, j) => { c.classList.toggle('on', j === i); c.classList.toggle('past', j < i); c.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
         cur = i; showFilm(); Sound.chapter(SID, keys[cur], visible);
       }
-      segs.forEach((s, j) => s.style.setProperty('--f', j < cur ? 1 : j > cur ? 0 : local.toFixed(3)));
+      paintBar();
+    }
+    function paintBar() {
+      const f = Math.max(local, Math.min(1, dwell / DWELL));
+      segs.forEach((s, j) => s.style.setProperty('--f', j < cur ? 1 : j > cur ? 0 : f.toFixed(3)));
     }
     function showFilm() {
       const r = track.getBoundingClientRect();
@@ -422,12 +431,19 @@
         if (!v) return;
         if (close && cur >= 0 && Math.abs(j - cur) <= 1 && !v.src) { v.preload = 'auto'; v.src = v.dataset.src; }   // preload auto: the next clip downloads ahead   // load only near the screen: the current and next clips
         const on = j === cur;
+        if (on && !v.classList.contains('on') && v.readyState > 0) { try { v.currentTime = 0; } catch (e) {} }   // each chapter starts at its first frame
         v.classList.toggle('on', on);
         if (on && visible && !paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } else v.pause();
       });
       stage.classList.toggle('film-chapter', !!films[cur]);
     }
-    function jump(i) {
+    const DWELL = 5;   // seconds each chapter plays before the story moves on by itself
+    function autoNext() {
+      autoUntil = now() + 1.6; dwell = 0;
+      jump(cur + 1, true);
+    }
+    function jump(i, auto) {
+      if (!auto) { dwell = 0; lastUser = now(); }
       const top = track.getBoundingClientRect().top + window.scrollY, span = track.offsetHeight - window.innerHeight;
       window.scrollTo({ top: top + span * (i + 0.15) / N, behavior: 'smooth' });
     }
@@ -440,12 +456,25 @@
       const t = now(); if (!paused) clock += Math.min(0.05, t - last); last = t;
       if (Math.abs(art.clientWidth - W) > 1 || Math.abs(art.clientHeight - H) > 1) size();
       draw();
+      {   // auto-advance: only while the story fills the screen, the visitor is not scrolling, and it is not paused
+        const r = track.getBoundingClientRect();
+        const pinned = r.top <= 2 && r.bottom >= window.innerHeight - 2;
+        if (pinned && cur >= 0 && cur < N - 1 && t - lastUser > 0.3) {
+          dwell += Math.min(0.05, t - (frame.prev || t));
+          if (Sound.busy()) lastBusy = t;
+          if (dwell >= DWELL && (t - lastBusy > 0.8 || dwell > 12)) autoNext();   // never wait more than 12 s for a voice line
+          paintBar();
+        }
+        frame.prev = t;
+      }
       const fv = films[cur];   // self-check about twice a second: the current clip is loaded and playing
       if (fv && visible && !paused && settled && (t - lastCheck) > 0.5) { lastCheck = t; if (!fv.src || fv.paused) showFilm(); }
       if (visible && !paused && !document.hidden) raf = requestAnimationFrame(frame);
     }
     function kick() { if (!raf && visible) { last = now(); raf = requestAnimationFrame(frame); } }
 
+    const userAct = () => { dwell = 0; lastUser = now(); autoUntil = 0; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => window.addEventListener(ev, userAct, { passive: true }));
     size();
     window.addEventListener('scroll', measure, { passive: true });
     window.addEventListener('resize', () => { size(); measure(); });
