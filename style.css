@@ -643,3 +643,31 @@ html:not(.js) .inq-open button{display:none}
 @media (max-width:760px){.story-sound{padding:0 10px}.story-sound span{font-size:12px}}
 /* v18c: gradient headings cannot take text-shadow (it paints over the letters); use a drop-shadow filter instead */
 .story-copy h3{text-shadow:none;filter:drop-shadow(0 2px 14px rgba(20,14,26,.8))}
+/* v19: Gno.land Builder Award, hero badge and featured section */
+.award-badge{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;padding:9px 16px 9px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.25;position:relative;overflow:hidden;
+  background:linear-gradient(var(--raise),var(--raise)) padding-box,linear-gradient(120deg,#FFD27A,var(--amber),var(--coral),#FFD27A) border-box;border:1.5px solid transparent;box-shadow:0 0 0 4px rgba(255,181,71,.10),0 10px 34px -12px rgba(255,181,71,.75)}
+.award-badge b{color:#FFD27A;font-weight:700}
+.award-badge:hover{text-decoration:none;box-shadow:0 0 0 5px rgba(255,181,71,.16),0 12px 38px -10px rgba(255,181,71,.9)}
+.award-badge::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,235,190,.28) 50%,transparent 70%);transform:translateX(-120%);animation:award-shine 5s ease-in-out 1.2s infinite}
+@keyframes award-shine{0%,62%{transform:translateX(-120%)}82%,100%{transform:translateX(120%)}}
+.trophy{flex:none;fill:none;stroke:#FFD27A;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.award{position:relative}
+.award-kicker{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:700 12px/1 inherit;letter-spacing:.12em;text-transform:uppercase;color:#FFD27A}
+.award h2{background:linear-gradient(100deg,#FFE2A6,var(--amber) 45%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.award-lead{font-size:clamp(18px,1.6vw,21px)}
+.award-card{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px 36px;margin-top:22px;padding:26px 28px;border-radius:18px;border:1px solid transparent;
+  background:radial-gradient(110% 90% at 100% 0%,rgba(255,181,71,.20),transparent 60%) padding-box,linear-gradient(var(--raise),var(--raise)) padding-box,linear-gradient(135deg,#FFD27A,var(--coral)) border-box}
+.award-card p{margin:0 0 10px}
+.award-note{color:var(--mute);font-size:14px}
+.award-links{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:start}
+.award-links a{display:block;padding:11px 14px;border-radius:12px;border:1px solid var(--line);text-decoration:none;font-weight:600}
+.award-links a::after{content:" →";color:var(--amber)}
+.award-links a:hover{border-color:var(--amber)}
+@media (max-width:760px){.award-badge{font-size:13px;padding:8px 13px 8px 10px}.award-card{grid-template-columns:1fr;padding:22px 20px}}
+@media (prefers-reduced-motion:reduce){.award-badge::after{animation:none;display:none}}
+@media (forced-colors:active){.award h2{color:CanvasText;background:none}.award-badge{border-color:CanvasText}}
+@media print{.award-badge::after{display:none}}
+/* v19b: bigger badge on wide screens; on phones give it room under the two-line menu, and keep the menu as before */
+@media (min-width:761px){.award-badge{font-size:15px;padding:10px 18px 10px 13px}}
+@media (max-width:760px){.award-badge{margin-top:22px}.nav-award{display:none}}
+@media (max-width:760px){.top nav a.nav-award{display:none}}

@@ -2,6 +2,9 @@
 
 > Brilliant Nodes runs node, validator and launch-day infrastructure for new blockchain networks, and builds apps that use what each blockchain does best.
 
+## Award
+- Builder Award winner, December 2026: our build Charterbook won a Builder Award in Gnome Tavern, the Gno.land hackathon on DoraHacks (972 builds submitted, 16 winners). Charterbook is an investment fund whose rules are written in code on Gno.land. Announcement: https://gno.land/r/gnoland/blog:p/gnome-tavern-hackathon-winners · Entry: https://dorahacks.io/build/54174 · Code: https://github.com/brilliantnodes/charterbook
+
 ## What we do
 - Launch-day capacity: rented machines brought online within hours of a network launch, across several providers.
 - Seed and hub nodes: permanent servers in Europe, North America, Asia, Africa and Oceania that our machines and outside users sync from.
