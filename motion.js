@@ -147,7 +147,7 @@
         for (const q of sites) {
           const [x, y] = xy(q.lat, q.lon);
           ctx.textAlign = q.a;
-          ctx.strokeStyle = 'rgba(42,33,51,.85)'; ctx.lineWidth = 4; ctx.strokeText(q.n, x + q.dx, y + q.dy);
+          ctx.strokeStyle = 'rgba(11,9,14,.85)'; ctx.lineWidth = 4; ctx.strokeText(q.n, x + q.dx, y + q.dy);
           ctx.fillStyle = 'rgba(247,242,236,.92)'; ctx.fillText(q.n, x + q.dx, y + q.dy);
         }
       }

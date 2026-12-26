@@ -149,7 +149,7 @@
         if (lx + w > W - 4) lx = L.x - 9 - w;
         for (const P of placed) if (Math.abs(P.y - ly) < 15 && lx < P.x + P.w && lx + w > P.x) ly = P.y + 15;
         placed.push({ x: lx, y: ly, w });
-        ctx.strokeStyle = `rgba(42,33,51,${al(0.85 * L.e)})`; ctx.lineWidth = 4; ctx.strokeText(L.n, lx, ly);
+        ctx.strokeStyle = `rgba(11,9,14,${al(0.85 * L.e)})`; ctx.lineWidth = 4; ctx.strokeText(L.n, lx, ly);
         ctx.fillStyle = `rgba(247,242,236,${al(0.95 * L.e)})`; ctx.fillText(L.n, lx, ly);
       }
     };

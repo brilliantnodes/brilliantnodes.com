@@ -11,7 +11,7 @@ LAYOUT: title left and stone right on wide screens; six tilting tiles; two tilti
 
 :root{
   color-scheme:dark;
-  --bg:#2A2133; --raise:#362B41; --ink:#F7F2EC; --mute:#CEC5D4; --line:#514360;
+  --bg:#0B090E; --raise:#17121C; --ink:#F7F2EC; --mute:#CEC5D4; --line:#2C2433;
   --coral:#FF5E7A; --amber:#FFB547; --lime:#C6F36B; --cyan:#3DDCFF; --violet:#9C7BFF; --rose:#FF7BD5;
   --focus:#FFD27A;
   --max:1160px;
@@ -54,7 +54,7 @@ a:hover{text-decoration-color:var(--amber)}
 .gem:active{cursor:grabbing}
 .gem canvas,.gem-still{position:absolute;inset:0;width:100%;height:100%}
 .js .gem-still{display:none}
-.pause{grid-area:gem;justify-self:end;align-self:end;position:relative;z-index:1;font:inherit;font-size:14px;color:var(--ink);background:rgba(42,33,51,.6);border:1px solid rgba(247,242,236,.25);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pause{grid-area:gem;justify-self:end;align-self:end;position:relative;z-index:1;font:inherit;font-size:14px;color:var(--ink);background:rgba(11,9,14,.6);border:1px solid rgba(247,242,236,.25);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .pause:hover{border-color:var(--ink)}
 
 h1{font-size:clamp(54px,8.6vw,108px);line-height:.96;letter-spacing:-.03em;font-weight:800;margin:0;text-wrap:balance;
@@ -592,7 +592,7 @@ html:not(.js) .inq-open button{display:none}
 .hero-film.film-box{inset:auto;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
 .film-on .hero-film{display:block;animation:film-in 1.2s ease backwards}
 .film-on::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(90deg,rgba(42,33,51,.82) 0%,rgba(42,33,51,.35) 45%,rgba(42,33,51,0) 70%),linear-gradient(rgba(42,33,51,0) 55%,var(--bg))}
+  background:linear-gradient(90deg,rgba(11,9,14,.82) 0%,rgba(11,9,14,.35) 45%,rgba(11,9,14,0) 70%),linear-gradient(rgba(11,9,14,0) 55%,var(--bg))}
 .film-on .gem,.film-on .aurora{opacity:0;transition:opacity .9s ease-out}
 .film-done .hero-film,.film-done::after{opacity:0;transition:opacity 2.6s cubic-bezier(.6,0,.9,.6)}
 .film-done .gem,.film-done .aurora{opacity:1}
@@ -604,14 +604,14 @@ html:not(.js) .inq-open button{display:none}
 .story-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 50%;z-index:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
 .story-film.on{opacity:1}
 .story-stage.has-film::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s ease;
-  background:linear-gradient(90deg,rgba(42,33,51,.92) 0%,rgba(42,33,51,.55) 38%,rgba(42,33,51,0) 62%),linear-gradient(rgba(42,33,51,.35),rgba(42,33,51,0) 20%,rgba(42,33,51,0) 75%,rgba(42,33,51,.85))}
+  background:linear-gradient(90deg,rgba(11,9,14,.92) 0%,rgba(11,9,14,.55) 38%,rgba(11,9,14,0) 62%),linear-gradient(rgba(11,9,14,.35),rgba(11,9,14,0) 20%,rgba(11,9,14,0) 75%,rgba(11,9,14,.85))}
 .story-stage.film-chapter::before{opacity:1}
 .story-stage.has-film>.story-copy,.story-stage.has-film>.story-art,.story-stage.has-film>.story-bar{position:relative;z-index:2}
 .story-art{transition:opacity .6s ease}
 .story-stage.film-chapter .story-art{opacity:0}
 @media (max-width:760px){
   .story-film{object-position:70% 40%}
-  .story-stage.has-film::before{background:linear-gradient(rgba(42,33,51,0) 30%,rgba(42,33,51,.75) 55%,rgba(42,33,51,.95) 75%)}
+  .story-stage.has-film::before{background:linear-gradient(rgba(11,9,14,0) 30%,rgba(11,9,14,.75) 55%,rgba(11,9,14,.95) 75%)}
 }
 /* v17b: soft film edges so the clip melts into the page */
 .story-film{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(transparent 0,#000 10%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(transparent 0,#000 10%,#000 90%,transparent 100%);mask-composite:intersect}
@@ -620,8 +620,8 @@ html:not(.js) .inq-open button{display:none}
 .story-film{left:50%;right:auto;width:min(100%,var(--max));transform:translateX(-50%)}
 .story-stage.has-film{background:var(--bg)}
 /* v17d: stronger shade behind the story text over bright clips */
-.story-stage.has-film::before{background:linear-gradient(90deg,rgba(42,33,51,.96) 0%,rgba(42,33,51,.82) 30%,rgba(42,33,51,.42) 48%,rgba(42,33,51,0) 66%),linear-gradient(rgba(42,33,51,.35),rgba(42,33,51,0) 20%,rgba(42,33,51,0) 75%,rgba(42,33,51,.85))}
-@media (max-width:760px){.story-stage.has-film::before{background:linear-gradient(rgba(42,33,51,0) 28%,rgba(42,33,51,.8) 52%,rgba(42,33,51,.96) 70%)}}
+.story-stage.has-film::before{background:linear-gradient(90deg,rgba(11,9,14,.96) 0%,rgba(11,9,14,.82) 30%,rgba(11,9,14,.42) 48%,rgba(11,9,14,0) 66%),linear-gradient(rgba(11,9,14,.35),rgba(11,9,14,0) 20%,rgba(11,9,14,0) 75%,rgba(11,9,14,.85))}
+@media (max-width:760px){.story-stage.has-film::before{background:linear-gradient(rgba(11,9,14,0) 28%,rgba(11,9,14,.8) 52%,rgba(11,9,14,.96) 70%)}}
 /* v17e: the rehearsal clip has a bright node behind the heading on wide screens, so it sits further right */
 @media (min-width:761px){.story-film[data-src*="launch-rehearsal"]{transform:translateX(calc(-50% + 14%))}}
 /* v17f: mirror the rehearsal clip instead of shifting it (keeps the soft edges inside the column) */
@@ -629,10 +629,10 @@ html:not(.js) .inq-open button{display:none}
 /* v17g: the rehearsal clip is now shifted in the file itself; undo the v17e/v17f transforms */
 @media (min-width:761px){.story-film[data-src*="launch-rehearsal"]{transform:translateX(-50%)}}
 /* v18: vivid films. Lighter shade: only behind the words, the picture keeps its full colour */
-.story-stage.has-film::before{background:linear-gradient(90deg,rgba(42,33,51,.9) 0%,rgba(42,33,51,.68) 27%,rgba(42,33,51,.22) 43%,rgba(42,33,51,0) 55%),linear-gradient(rgba(42,33,51,.22),rgba(42,33,51,0) 12%,rgba(42,33,51,0) 84%,rgba(42,33,51,.7))}
+.story-stage.has-film::before{background:linear-gradient(90deg,rgba(11,9,14,.9) 0%,rgba(11,9,14,.68) 27%,rgba(11,9,14,.22) 43%,rgba(11,9,14,0) 55%),linear-gradient(rgba(11,9,14,.22),rgba(11,9,14,0) 12%,rgba(11,9,14,0) 84%,rgba(11,9,14,.7))}
 .story-film{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 93%,transparent 100%),linear-gradient(transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 93%,transparent 100%),linear-gradient(transparent 0,#000 6%,#000 94%,transparent 100%)}
 .story-copy h3,.story-copy p{text-shadow:0 1px 18px rgba(20,14,26,.85)}
-@media (max-width:760px){.story-stage.has-film::before{background:linear-gradient(rgba(42,33,51,0) 34%,rgba(42,33,51,.72) 54%,rgba(42,33,51,.94) 70%)}.story-film{-webkit-mask-image:linear-gradient(transparent 0,#000 6%,#000 88%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 6%,#000 88%,transparent 100%)}}
+@media (max-width:760px){.story-stage.has-film::before{background:linear-gradient(rgba(11,9,14,0) 34%,rgba(11,9,14,.72) 54%,rgba(11,9,14,.94) 70%)}.story-film{-webkit-mask-image:linear-gradient(transparent 0,#000 6%,#000 88%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 6%,#000 88%,transparent 100%)}}
 /* v18b: sound switch in the story bar */
 .story-sound{flex:none;height:36px;padding:0 14px 0 11px;border-radius:18px;border:1px solid var(--line);background:var(--raise);color:var(--ink);display:inline-flex;align-items:center;gap:7px;cursor:pointer;font:600 13px/1 inherit;margin-left:6px;white-space:nowrap}
 .story-sound svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
