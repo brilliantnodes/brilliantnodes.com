@@ -460,7 +460,7 @@
         const r = track.getBoundingClientRect();
         const pinned = r.top <= 2 && r.bottom >= window.innerHeight - 2;
         if (pinned && cur >= 0 && cur < N - 1 && t - lastUser > 0.3) {
-          dwell += Math.min(0.05, t - (frame.prev || t));
+          dwell += Math.min(1.2, t - (frame.prev || t));   // real time, so slow devices also get 5 seconds
           if (Sound.busy()) lastBusy = t;
           if (dwell >= DWELL && (t - lastBusy > 0.8 || dwell > 12)) autoNext();   // never wait more than 12 s for a voice line
           paintBar();
@@ -471,7 +471,7 @@
       if (fv && visible && !paused && settled && (t - lastCheck) > 0.5) { lastCheck = t; if (!fv.src || fv.paused) showFilm(); }
       if (visible && !paused && !document.hidden) raf = requestAnimationFrame(frame);
     }
-    function kick() { if (!raf && visible) { last = now(); raf = requestAnimationFrame(frame); } }
+    function kick() { if (!raf && visible) { last = frame.prev = now(); raf = requestAnimationFrame(frame); } }
 
     const userAct = () => { dwell = 0; lastUser = now(); autoUntil = 0; };
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => window.addEventListener(ev, userAct, { passive: true }));
